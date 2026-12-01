@@ -1,0 +1,1774 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\CT}{\mathrm{CT}}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Ranks and central values in a family\\of prime quadratic twists}
+\author{\small \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{}
+\hypersetup{pdftitle={Ranks and central values in a family of prime quadratic twists},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\emergencystretch=1em
+\begin{document}
+\maketitle
+\begin{abstract}
+For the negative prime twists of \(y^2=x^3-28x+1\), we give a test
+that certifies Mordell--Weil rank zero and a \(2\)-primary
+Tate--Shafarevich group of order four. The test requires three
+congruence conditions, the unique root of a quartic modulo the
+twisting prime, and one Legendre symbol. The underlying
+\(2\)-Selmer space is constant and has dimension two. We compute
+its Cassels--Tate pairing on a basis, identify the Galois group
+governing the sign, and prove that the primes certified by the test
+have natural density \(1/48\) among all primes. On a positive-density
+subset, the central \(L\)-value is nonzero and its normalization
+\(\sqrt q\,L(E_q,1)/(2\Omega_-)\) has \(2\)-adic valuation exactly two.
+On that subset we compute both sides of the \(2\)-primary BSD
+leading-term formula directly. The analytic calculation uses the real components of the modular
+parametrization and a congruence at the twist by \(-31\).
+\end{abstract}
+
+\section{Introduction}
+A \(2\)-Selmer group of dimension two gives an upper bound of two
+for the rank of an elliptic curve without rational \(2\)-torsion. Deciding whether either element comes from a rational
+point requires more information. For the prime twists studied here,
+the entire decision in the nondegenerate case can be made in the
+residue field of the twisting prime.
+
+Barrera Salazar, Pacetti and Tornar\'ia give conditions under which
+prime twists have the same \(2\)-Selmer group \cite{BPT}. Fisher
+computes the Cassels--Tate pairing from three binary quartics
+\cite{Fisher}. In the present family we exhibit the common Selmer
+basis and reduce all local factors of its pairing to one quadratic
+character. To count its two values we determine the full signed
+permutation group on the relevant radicals. This gives a concrete
+instance of a governing field for a higher descent, in the sense
+discussed by Smith \cite{Smith}. Morgan shows how, under generic
+two-torsion hypotheses, twisting can preserve the Selmer subgroup
+while prescribing its pairing subject to structural constraints
+\cite[Theorem~1.14]{Morgan}. Our calculation identifies the prime
+parameters explicitly and gives their density. Section~\ref{sec:ray}
+also recovers the sign from one coefficient modulo four in a
+quartic field.
+
+Put
+\[
+E_0:\ y^2=x^3-28x+1,\qquad
+N=351124=4\cdot41\cdot2141.
+\]
+For a positive prime $q$, let
+\[
+E_q=E_0^{(-q)}:
+y^2=x^3-28q^2x-q^3.
+\]
+Consider the integral binary quartics
+\begin{align*}
+G_1(s,t)&=-16s^4-24s^3t+24s^2t^2+8st^3-t^4,\\
+G_2(s,t)&=-4s^4+16s^3t+12s^2t^2-28st^3+3t^4,\\
+G_3(s,t)&=-4s^4+8s^3t+60s^2t^2+64st^3+15t^4.
+\end{align*}
+
+A prime $q$ is called \emph{eligible} if
+\begin{equation}\label{eligible}
+\begin{gathered}
+q\nmid 2\cdot41\cdot2141,\qquad q\equiv7\pmod8,\\
+\left(\frac{-q}{41}\right)
+=\left(\frac{-q}{2141}\right)=1,\\
+G_1(s,1)\bmod q
+\text{ has exactly one root }r_q\in\F_q,
+\text{ and that root is simple}.
+\end{gathered}
+\end{equation}
+Equivalently, the last condition says that Frobenius has
+cycle type $(1)(3)$ on the four roots of $G_1$.
+Set
+\[
+\tau_q=\left(\frac{r_q(3r_q+1)}q\right).
+\]
+The argument below shows that the Legendre-symbol argument
+is nonzero under \eqref{eligible}.
+
+\begin{theorem}\label{main}
+For every eligible prime $q$,
+\[
+\Sel_2(E_q/\Q)\simeq(\Z/2\Z)^2.
+\]
+Under the canonical identification of the $2$-torsion modules,
+this group is the same subgroup of $H^1(\Q,E_0[2])$
+for all eligible $q$.
+
+The classes represented by $qz^2=G_2(s,t)$ and
+$qz^2=G_3(s,t)$ form a basis. Write $g_i=G_i/q$ for the corresponding binary quartics. Their Cassels--Tate
+pairing satisfies
+\begin{equation}\label{pairing}
+(-1)^{2\langle[g_2],[g_3]\rangle_{\CT}}
+=\left(\frac{r_q(3r_q+1)}q\right)=\tau_q.
+\end{equation}
+Consequently, if $\tau_q=-1$, then
+\[
+\operatorname{rank}E_q(\Q)=0,\qquad
+\Sha(E_q/\Q)[2^\infty]\simeq(\Z/2\Z)^2.
+\]
+\end{theorem}
+
+\begin{theorem}\label{density}
+The eligible primes have natural density \(1/24\). Each of the two
+subsets \(\tau_q=+1\) and \(\tau_q=-1\) has density \(1/48\)
+among all primes.
+\end{theorem}
+
+For example, \(q=23\) has \(r_q=-1\), giving \(\tau_q=(2/23)=+1\).
+For \(q=31\) one finds \(r_q=3\) and \(\tau_q=(30/31)=-1\).
+The first sign makes the alternating form zero on the Selmer plane.
+The second determines the rank and the full \(2\)-primary group.
+The density in Theorem~\ref{density} counts primes certified by the
+second sign. Our analytic argument computes a normalized central
+value modulo a power of two on a positive-density subset. Let \(\Omega_-\) be the positive number for
+which \(i\Omega_-\) generates the purely imaginary periods of the
+N\'eron differential on \(E_0\), and write
+\[
+ I_q=\frac{\sqrt q\,L(E_q,1)}{2\Omega_-}.
+\]
+\begin{theorem}\label{thm:positive-density-analytic}
+There is a positive-density set of eligible primes \(q\) for which
+\(\tau_q=-1\) and \(v_2(I_q)=2\). On this set the analytic and
+algebraic ranks of \(E_q\) both vanish and
+\(\Sha(E_q/\Q)[2^\infty]\simeq(\Z/2\Z)^2\).
+\end{theorem}
+
+For the primes in Theorem~\ref{thm:positive-density-analytic}, we
+show in Section~\ref{sec:local-bsd} that the total real period is
+\(2\Omega_-/\sqrt q\), the product of the finite Tamagawa numbers is
+\(3\), and the rational torsion subgroup is trivial. Thus the computed
+valuation is the \(2\)-part of the BSD formula for these twists.
+
+There is a broader implication from recent preprints. For every
+negative-sign prime in Theorem~\ref{main}, the Kummer exact sequence
+\[
+ 0\longrightarrow E_q(\Q)\otimes\Q_2/\Z_2\longrightarrow
+ \Sel_{2^\infty}(E_q/\Q)\longrightarrow\Sha(E_q/\Q)[2^\infty]
+ \longrightarrow0
+\]
+gives \(2^\infty\)-Selmer corank zero. The pointwise converse stated in
+\cite[Theorem~1.1]{OAI-converse} would therefore imply analytic rank
+zero throughout the arithmetic family of density \(1/48\). The
+leading-term results stated in \cite[Theorem~1.1]{OAI-two,OAI-full}
+would likewise give the valuation throughout that family. This
+implication uses the pointwise hypotheses; an average over squarefree
+twist parameters alone does not determine behavior on the prime
+parameters. Our direct proof uses neither of these implications and
+computes the exact valuation from a central coefficient at \(31\).
+
+The density in Theorem~\ref{thm:positive-density-analytic} is not evaluated.
+The proof first shows that
+\(I_m\) is even throughout one local type of negative fundamental
+discriminants. It then uses the half-integral-weight form of
+Sirolli--Tornar\'ia \cite{ST} and a prime-coefficient congruence in
+the manner of Ono--Skinner \cite{OS}. Two integral linear functionals
+on the Gaussian coefficients preserve enough information at the prime
+\(31\) to determine the valuation on a Frobenius class.
+
+
+\section{The cubic descent bound}
+
+Let
+\[
+K=\Q(\theta),\qquad \theta^3-28\theta+1=0.
+\]
+Its defining polynomial has squarefree discriminant
+\[
+\operatorname{disc}(K)=87781=41\cdot2141,
+\]
+and therefore
+\[
+\mathcal O_K=\Z[\theta].
+\]
+The cubic is irreducible over $\Q$; in particular,
+$E_0(\Q)[2]=E_q(\Q)[2]=0$.
+
+\subsection{A finite class-group certificate}
+
+We first establish
+\begin{equation}\label{clbound}
+\dim_{\F_2}\Cl(K)[2]\le1.
+\end{equation}
+
+The Minkowski bound is
+\[
+M_K=\frac{2}{9}\sqrt{87781}<65.84.
+\]
+Let $\mathfrak p_2=(2,\theta-1)$.
+Exact norm calculation gives
+\[
+\Nm(12+3\theta-\theta^2)=-4,\qquad
+\mathfrak p_2^2=(12+3\theta-\theta^2).
+\]
+The degree-two prime above $2$ is in the inverse ideal
+class. The prime $3$ is inert, so its degree-three ideal
+is $(3)$ and has norm $27$.
+
+Here is a certificate for every remaining degree-one
+prime ideal of norm below the Minkowski bound. An entry
+$(p,r)$ denotes $(p,\theta-r)$.
+\[
+\begin{array}{rr|l|r}
+p&r&\alpha&\Nm(\alpha)\\ \hline
+7&3&7-4\theta-\theta^2&-14\\
+7&5&5\theta-\theta^2&14\\
+7&6&-2-11\theta-2\theta^2&7\\
+13&1&\theta-\theta^2&26\\
+17&8&2-5\theta-\theta^2&-34\\
+29&26&-3\theta-\theta^2&-58\\
+37&7&-16\theta-3\theta^2&37\\
+41&16&-4+6\theta-\theta^2&-41\\
+41&33&3+10\theta-2\theta^2&-41\\
+43&23&7+4\theta-\theta^2&-86\\
+47&2&2\theta-\theta^2&47\\
+47&4&4\theta-\theta^2&47\\
+47&41&-6\theta-\theta^2&47\\
+61&33&56-16\theta-5\theta^2&-61
+\end{array}
+\]
+
+The data are reproducible by substitution modulo $p$
+and the norm identity
+\begin{align*}
+\Nm(a+b\theta+c\theta^2)
+={}&a^3+56a^2c-28ab^2+3abc\\
+&+784ac^2-b^3+28bc^2+c^3.
+\end{align*}
+Each displayed element vanishes at the indicated root;
+its norm has absolute value $p$ or $2p$.
+Thus each corresponding ideal is principal or equivalent
+to $\mathfrak p_2$.
+
+Reduction of $x^3-28x+1$ modulo the primes below the
+Minkowski bound shows that this list, together with the
+primes above $2$ and the inert prime above $3$,
+accounts for all prime ideals of norm at most $65$.
+The degree-two prime at $2$ is the only prime of residue degree two within that bound.
+
+Every ideal class is therefore generated by
+$[\mathfrak p_2]$, whose square is trivial.
+This proves \eqref{clbound}.
+
+\subsection{Even valuations and the real restriction}
+
+Identify
+\[
+H^1(\Q,E_0[2])
+\simeq
+\ker\left(
+K^\times/K^{\times2}
+\xrightarrow{\Nm}
+\Q^\times/\Q^{\times2}
+\right).
+\]
+For $d=-q$, the descent polynomial is
+\[
+F_d(x)=x^3-28d^2x+d^3.
+\]
+
+We check the local integral hypotheses of
+Barrera Salazar--Pacetti--Tornar\'ia
+\cite[Definition 1.6 and Theorem 1.8]{BPT}.
+For every finite prime $p\ne q$, the element $d$
+is a $p$-adic unit, and the local cubic order generated
+by $d\theta$ is maximal, since
+$\operatorname{disc}(K)=41\cdot2141$ is squarefree.
+This includes $p=2$.
+At $p=q$, the cubic is an unramified field extension
+of degree three, as proved in the next section.
+Thus the local field alternative of Definition 1.6
+holds there.
+
+It follows that every global $2$-Selmer class is
+represented by an $\alpha\in K^\times$ satisfying
+\[
+v_{\mathfrak p}(\alpha)\equiv0\pmod2
+\quad\text{for every finite prime }\mathfrak p\text{ of }K.
+\]
+Let $V_{\rm even}$ be the space of these squareclasses.
+There is an exact sequence
+\[
+0\longrightarrow
+\mathcal O_K^\times/\mathcal O_K^{\times2}
+\longrightarrow V_{\rm even}
+\longrightarrow\Cl(K)[2]\longrightarrow0.
+\]
+As $K$ is totally real cubic,
+\[
+\dim_{\F_2}
+\mathcal O_K^\times/\mathcal O_K^{\times2}=3.
+\]
+The class-group certificate consequently gives
+\[
+\dim_{\F_2}V_{\rm even}\le4.
+\]
+
+There are two independent constraints.
+
+First, the norm must be a rational square.
+Because all finite valuations are even, this amounts
+to requiring its real sign to be positive.
+
+Second, the local real Kummer image must have positive
+sign at its distinguished embedding.
+Write the roots of the defining cubic as
+$\theta_1<\theta_2<\theta_3$.
+Since $d=-q<0$, their order is reversed on $E_q$,
+so the distinguished embedding is $\theta\mapsto\theta_3$.
+
+These two restrictions are independent on units:
+\[
+\begin{array}{c|cc}
+&\operatorname{sgn}\Nm&\operatorname{sgn}_{\theta_3}\\ \hline
+-1&-&-\\
+\theta&-&+
+\end{array}
+\]
+because $\Nm(\theta)=-1$ and $\theta_3>0$.
+Hence
+\begin{equation}\label{upper}
+\boxed{\dim_{\F_2}\Sel_2(E_q/\Q)\le4-2=2.}
+\end{equation}
+No finiteness assumption on $\Sha$ is involved.
+
+\section{The two-dimensional Selmer plane}
+
+All three quartics have classical invariants
+\[
+I=1344,\qquad J=1728,
+\]
+and polynomial discriminant
+\[
+\operatorname{disc}(G_i)=2^{12}\cdot41\cdot2141.
+\]
+Put $g_i=G_i/q$. Their invariants are
+$I/q^2,J/q^3$.
+Fisher's associated Jacobian
+\[
+Y^2=X^3-\frac{27I}{q^2}X-\frac{27J}{q^3}
+\]
+is identified with $E_q$ by
+\[
+x=\frac{q^2}{36}X,\qquad
+y=\frac{q^3}{216}Y.
+\]
+
+Let $\varphi=12\theta/q$.
+Fisher's cubic invariant
+\[
+z(g)=\frac{4a\varphi+3b^2-8ac}{3}
+\]
+for $g=as^4+bs^3t+cs^2t^2+dst^3+et^4$
+gives
+\begin{equation}\label{zinvariants}
+\begin{aligned}
+z(g_1)&=\frac{64}{q^2}(25-4\theta),\\
+z(g_2)&=\frac{64}{q^2}(6-\theta),\\
+z(g_3)&=\frac{64}{q^2}(11-\theta).
+\end{aligned}
+\end{equation}
+Their norms are squares:
+\[
+\Nm(25-4\theta)=67^2,\quad
+\Nm(6-\theta)=7^2,\quad
+\Nm(11-\theta)=32^2.
+\]
+Moreover,
+\begin{equation}\label{cubicproduct}
+(25-4\theta)(6-\theta)(11-\theta)
+=(40+9\theta-3\theta^2)^2.
+\end{equation}
+This gives the exact three-class relation
+\[
+[g_1]+[g_2]+[g_3]=0.
+\]
+
+The classes also have a rational origin on the untwisted curve.
+For \(P=(-2,7)\), \(Q=(-4,7)\), \(R=(0,1)\) on \(E_0\), the points
+\(Q+R,P+Q,P+R\) have \(x\)-coordinates \(25/4,6,11\), respectively.
+The cubic Kummer map \(T\mapsto x(T)-\theta\) therefore gives the
+three classes in \eqref{zinvariants}, up to rational squares.
+
+\subsection{Local conditions for the prime twists}
+
+We verify the equality of local Kummer conditions
+for two eligible twists $E_q,E_{q'}$.
+
+At $2$, both $-q$ and $-q'$ are squares in $\Q_2$:
+they are congruent to $1$ modulo $8$.
+
+At $41$ and $2141$, both twist parameters are
+local squares by \eqref{eligible}.
+Thus the curves are locally isomorphic at these places.
+
+At all other odd primes away from $q,q'$,
+the twists have good reduction, and the local
+$2$-Kummer image is the common unramified subgroup.
+At infinity the twist parameters are both negative,
+and the distinguished real embedding is the same.
+
+It remains to consider $q$ and $q'$.
+
+The polynomial
+\[
+P(u)=u^4+3u^3-6u^2-4u+1
+\]
+satisfies $P(2r)=-G_1(r,1)$.
+Its cubic resolvent is
+\[
+R(Y)=Y^3+6Y^2-16Y-49,
+\]
+and
+\[
+R(X-2)=X^3-28X-1.
+\]
+Replacing $X$ by $-\theta$ identifies the resolvent
+splitting field with that of $E_0[2]$.
+
+A $(1)(3)$ Frobenius on the quartic induces a
+$3$-cycle on the cubic roots.
+Therefore $E_0[2]$ is unramified and irreducible
+under Frobenius at an eligible prime $q$.
+
+Writing $V=E_0[2]$, inflation--restriction gives
+\[
+H^1(\Q_q,V)=0:
+\]
+both $V/(\mathrm{Fr}_q-1)V$ and
+the Frobenius invariants of
+$\operatorname{Hom}(I_q,V)$ vanish. Indeed the maximal elementary
+abelian $2$-quotient of inertia is cyclic of order two, and Frobenius
+acts trivially on that quotient since $q$ is odd.
+Thus every local $2$-Kummer condition at $q$ is zero.
+
+The same holds at $q'$.
+We conclude that
+\[
+\boxed{\Sel_2(E_q/\Q)=\Sel_2(E_{q'}/\Q)
+\subset H^1(\Q,V).}
+\]
+This is compatible with the published prime-twist
+stability theorem \cite[Theorem 3.7]{BPT}.
+
+\subsection{Local solubility and independence}
+
+The preceding conditions also establish local solubility
+of the three quartic coverings.
+For completeness we give direct checks.
+
+At $2,41,2141$, the twist parameter $-q$ is a
+local square. Since
+\[
+G_1(1,0)=-16,\qquad
+G_2(1,0)=G_3(1,0)=-4,
+\]
+all three equations $qz^2=G_i(s,t)$ have local points.
+
+At the real place, use
+\[
+G_1(-1,1)=G_2(-1,1)=23>0,\qquad
+G_3(0,1)=15>0.
+\]
+
+At $p=q$, the vanishing $H^1(\Q_q,V)=0$ gives
+local solubility of every covering.
+
+At every other odd prime
+$p\nmid2q\cdot41\cdot2141$, each quartic has smooth
+reduction and defines a genus-one curve over $\F_p$.
+The Hasse bound gives a point over $\F_p$.
+Smooth reduction and Hensel's lemma lift it to $\Q_p$.
+
+Hence all three quartics are everywhere locally soluble
+and represent elements of $\Sel_2(E_q/\Q)$.
+
+To prove independence, use the splitting at $7$:
+\[
+x^3-28x+1
+\equiv(x-3)(x-5)(x-6)\pmod7.
+\]
+The prime $7$ is not eligible, so $q\ne7$.
+At the two factors $\theta=3,5$, the classes
+$6-\theta$ and $11-\theta$ have quadratic signs
+\[
+\begin{array}{c|cc}
+&\theta=3&\theta=5\\ \hline
+6-\theta&-&+\\
+11-\theta&+&-
+\end{array}
+\]
+in $\F_7^\times/\F_7^{\times2}$.
+They are independent.
+
+Together with \eqref{upper}, this proves
+\begin{equation}\label{selmerplane}
+\boxed{
+\Sel_2(E_q/\Q)
+=\langle[g_2],[g_3]\rangle
+\simeq\F_2^2.
+}
+\end{equation}
+
+\section{The explicit Cassels--Tate pairing}
+
+We apply Fisher's binary-quartic formula
+\cite[Theorem 3.1 and Remark 3.2]{Fisher}.
+
+The product identity \eqref{cubicproduct} gives the
+required exact normalization. In Fisher's notation take
+\[
+m=\frac{512}{q^3}(40+9\theta-3\theta^2),
+\]
+so that
+\[
+z(g_1)z(g_2)z(g_3)=m^2.
+\]
+The quadratic covariant from his equation (5),
+expanded in $1,\varphi,\varphi^2$, has
+$\varphi^2$-coefficient
+\begin{equation}\label{covariant}
+\gamma_1(s,t)=-\frac{32}{9q}s(3s+t).
+\end{equation}
+For an explicit check, at $q=1$ the coefficients of $s^2,st,t^2$ in Fisher's $H_1$ in the $\theta$ basis are respectively
+\[
+64(25-4\theta),\quad 128-192\theta,\quad 448+64\theta-32\theta^2.
+\]
+Multiply these by $8(6-\theta)(11-\theta)/(40+9\theta-3\theta^2)$, reduce modulo $\theta^3-28\theta+1$ and convert $\theta^2$ to $\varphi^2/144$. For arbitrary $q$ the products scale by $q^{-3}$, while $\theta^2=q^2\varphi^2/144$, giving \eqref{covariant}.
+Also
+\[
+g_2(1,0)=-\frac4q.
+\]
+
+The first Hilbert argument has squareclass $-q$,
+and
+\[
+\gamma_1(s,t)=
+(-q)\,2s(3s+t)
+\left(\frac4{3q}\right)^2.
+\]
+
+Fisher's formula therefore initially gives
+\[
+\prod_v(-q,-q\cdot2s_v(3s_v+t_v))_v.
+\]
+The constant factor $(-q,-q)_v$ must not be
+discarded place by place. It may be removed
+from the \emph{global product} because Hilbert
+reciprocity gives
+\[
+\prod_v(-q,-q)_v=1.
+\]
+Thus
+\begin{equation}\label{hilbertproduct}
+(-1)^{2\langle[g_1],[g_2]\rangle_{\CT}}
+=\prod_v(-q,2s_v(3s_v+t_v))_v,
+\end{equation}
+where $qz_v^2=G_1(s_v,t_v)$ and the second
+Hilbert argument is nonzero.
+
+By \eqref{cubicproduct} and alternation,
+\[
+\langle[g_1],[g_2]\rangle_{\CT}
+=\langle[g_2],[g_3]\rangle_{\CT}.
+\]
+
+\subsection{Evaluation away from the twisting prime}
+
+At $2,41,2141$, the first Hilbert argument
+$-q$ is a local square. Every factor is $+1$.
+The choice $(s,t)=(1,0)$ has
+$2s(3s+t)=6\ne0$.
+
+At infinity, choose $(-1,1)$:
+\[
+G_1(-1,1)=23>0,\qquad
+2s(3s+t)=4>0.
+\]
+The real Hilbert symbol is $+1$.
+
+At an odd prime $p\ne q$, if both Hilbert
+arguments are units, the Hilbert symbol is $+1$.
+We therefore need local points with the second
+argument nonzero, preferably a unit.
+
+For $p\ge17$ away from the discriminant,
+the smooth genus-one reduction has at least
+\[
+p+1-2\sqrt p>8
+\]
+points.
+At most eight points lie over the four branch
+directions or the two directions
+$s(3s+t)=0$.
+Hence an admissible point exists with
+$G_1/q$ a nonzero square and
+$2s(3s+t)$ a unit.
+Hensel lifting gives the desired local point.
+
+For the remaining small primes, the following
+finite checks suffice.
+Write $h=2s(3s+t)$.
+\[
+\begin{array}{c|cc}
+p&
+(s,t)\text{ if }(q/p)=1&
+(s,t)\text{ if }(q/p)=-1\\ \hline
+5&(-1,-1)&(-1,1)\\
+7&(-1,1)&(-1,-1)\\
+11&(-1,1)&(-1,-1)\\
+13&(-1,-1)&(-2,1)
+\end{array}
+\]
+The corresponding values of $G_1$ modulo $p$
+have the indicated quadratic character, and
+$h$ is nonzero modulo $p$.
+Thus $G_1/q$ is a nonzero local square.
+
+At $p=3$, use $(1,10)$ when $q\equiv1\pmod3$:
+\[
+G_1(1,10)=144=12^2,\qquad h=26.
+\]
+When $q\equiv2\pmod3$, use $(-1,1)$:
+\[
+G_1(-1,1)=23,\qquad h=4.
+\]
+These choices also give local squares and unit
+second arguments.
+
+Thus every place $v\ne q$ contributes $+1$
+to \eqref{hilbertproduct}.
+
+\subsection{The twisting-prime contribution}
+
+At $q$, let $r_q$ be the unique simple root
+of $G_1(s,1)$ modulo $q$.
+
+The derivative is nonzero, so an integral lift
+$s_q\equiv r_q\pmod q$ can be chosen such that
+\[
+G_1(s_q,1)/q
+\]
+is a nonzero square in $\Q_q$.
+Indeed, varying $s_q$ by a multiple of $q$
+varies the quotient modulo $q$ through every
+residue class.
+
+The second argument is a unit.
+We have $r_q\ne0$ because $G_1(0,1)=-1$.
+Also $3r_q+1\ne0$, since
+\[
+G_1(-1/3,1)=-25/81
+\]
+and eligible $q$ is neither $3$ nor $5$.
+
+Therefore
+\[
+(-q,2s_q(3s_q+1))_q
+=\left(\frac{2r_q(3r_q+1)}q\right).
+\]
+Since $q\equiv7\pmod8$,
+\[
+\left(\frac2q\right)=1,
+\]
+and hence
+\[
+\prod_v(-q,2s_v(3s_v+t_v))_v
+=\left(\frac{r_q(3r_q+1)}q\right)=\tau_q.
+\]
+This proves \eqref{pairing}, including its sign
+orientation and all local factors.
+
+\section{Rank and Tate--Shafarevich group}
+
+Assume $\tau_q=-1$.
+The pairing is then nonzero on the basis
+$[g_2],[g_3]$ of the two-dimensional
+$2$-Selmer group.
+
+An alternating pairing on a two-dimensional
+$\F_2$-space is nondegenerate if it is nonzero.
+The rational Kummer image lies in the radical
+of the Cassels--Tate pairing. Consequently
+\[
+E_q(\Q)/2E_q(\Q)=0.
+\]
+Since $E_q(\Q)[2]=0$, the Mordell--Weil theorem gives
+\[
+\operatorname{rank}E_q(\Q)=0.
+\]
+
+The exact Selmer sequence now gives
+\[
+\Sha(E_q/\Q)[2]\simeq\F_2^2.
+\]
+
+We can also determine the entire $2$-primary group,
+without assuming finiteness.
+Suppose $\xi\in\Sha(E_q/\Q)$ has order four.
+Then $2\xi$ is a nonzero element of $\Sha[2]$.
+For every $\eta\in\Sha[2]$,
+bilinearity gives
+\[
+\langle2\xi,\eta\rangle_{\CT}
+=\langle\xi,2\eta\rangle_{\CT}=0.
+\]
+This contradicts nondegeneracy on $\Sha[2]$.
+Thus $\Sha[4]$ contains no element of order four.
+Any element of higher $2$-power order would
+produce one of order four, so none exists.
+Therefore
+\[
+\boxed{\Sha(E_q/\Q)[2^\infty]\simeq(\Z/2\Z)^2.}
+\]
+This completes the proof of Theorem \ref{main}.
+
+\section{The field governing the sign}
+\label{sec:sign}
+Write \(u_1,\ldots,u_4\) for the roots of \(P(U)=-G_1(U/2,1)\),
+and set
+\[
+ d(U)=U(3U+2),\qquad
+ M=\Q(u_i,\sqrt{d(u_i)}:1\le i\le4).
+\]
+The polynomial \(P\) has discriminant \(87781\).
+The product of the four \(d(u_i)\) is \(25\), since
+\(P(0)=1\) and \(3^4P(-2/3)=25\). Thus we can choose their square
+roots with product \(5\). At a prime \(q\) of type \((1)(3)\)
+away from \(2\cdot5\cdot87781\), the unique residue root is \(2r_q\).
+Frobenius acts on its square root by
+\[
+ \left(\frac{d(2r_q)}q\right)
+ =\left(\frac{4r_q(3r_q+1)}q\right)=\tau_q.
+\]
+This description is independent of the labelling of the four roots
+and of the chosen square roots.
+
+\begin{proof}[Proof of Theorem~\ref{density}]
+Modulo \(2\), \(P=U^4+U^3+1\) has no root or irreducible quadratic
+factor. Modulo \(23\) its only root is \(-2\), and this root is simple.
+Consequently the Galois group of \(P\) contains a four-cycle and a
+three-cycle. Its order is divisible by twelve, and the unique subgroup
+of index two in \(S_4\) contains no four-cycle. The group is \(S_4\).
+
+Let \(V_0=\{v\in\F_2^4:\sum_i v_i=0\}\). The product of the chosen
+radicals makes \(\operatorname{Gal}(M/\Q)\) a subgroup of
+\(V_0\rtimes S_4\). At the split prime \(277\), all four roots and
+their signs are as follows:
+\[
+\begin{array}{c|rrrr}
+u\bmod 277 &5&71&229&246\\
+(d(u)/277)&+1&+1&-1&-1
+\end{array}
+\]
+This prime is unramified, since the quartic is separable modulo
+\(277\) and the four radicands are units there. Its Frobenius gives
+a two-coordinate flip in the kernel. Conjugating by lifts of \(S_4\)
+gives all such flips, which span \(V_0\). The Galois group therefore
+has order \(8\cdot24=192\) and equals \(V_0\rtimes S_4\).
+
+For distinct \(i,j,k\), applying the transposition \((jk)\) to
+\(e_i+e_j\) and subtracting the result gives \(e_j+e_k\).
+Thus \([S_4,V_0]=V_0\) and the abelianization of the full group is
+the sign quotient of \(S_4\). Its maximal abelian subfield is
+\(\Q(\sqrt{87781})\). For \(B=8\cdot41\cdot2141\), this quadratic
+field lies in \(\Q(\zeta_B)\), as its fundamental discriminant divides
+\(B\). The intersection with the cyclotomic field is exactly this
+quadratic field. The compositum has degree \(96\varphi(B)\).
+
+The first three congruence conditions in \eqref{eligible} specify
+\(\varphi(B)/16\) unit classes modulo \(B\) by the Chinese remainder
+theorem. Each fixes the discriminant field by quadratic reciprocity
+(\(41\) and \(2141\) are both \(1\bmod4\)). Over such a class there
+are \(96\) compatible signed permutations. There are eight
+three-cycles, and for each of them four of the eight sign vectors
+have a prescribed value at the fixed coordinate. Chebotarev's
+density theorem applies since the resulting conditions are invariant
+under conjugacy. The density for each sign among all primes is
+\[
+ \frac{\varphi(B)}{16}\cdot\frac{8\cdot4}{96\varphi(B)}
+ =\frac1{48}.
+\]
+Adding the two densities gives the assertion about eligible primes.
+\end{proof}
+
+\subsection{A reciprocity formula modulo four}
+\label{sec:ray}
+Let \(K_4=\Q(u)\), \(P(u)=0\), and \(\mathcal O=\Z[u]\).
+This is the full ring of integers since \(\operatorname{disc} P\)
+is squarefree. Let \(\bar u\) denote the residue of \(u\) in
+\(\mathcal O/2\mathcal O=\F_{16}\). For any \(\alpha\in\mathcal O\)
+prime to two, write
+\[
+ \frac{\alpha^{15}-1}{2}\bmod 2
+   =c_0+c_1\bar u+c_2\bar u^2+c_3\bar u^3 .
+\]
+The following gives a second way to obtain the sign using a generator
+of a prime ideal.
+\begin{theorem}\label{thm:ray}
+For an eligible \(q\), the degree-one prime \(\mathfrak q=(q,u-2r_q)\)
+is principal. If \((\alpha)=\mathfrak q\), then \(\tau_q=(-1)^{c_1}\).
+The extension \(K_4(\sqrt{u(3u+2)})/K_4\) is the ray class field
+of finite modulus \(4\mathcal O\) with no infinite places in the modulus.
+\end{theorem}
+\begin{proof}
+The four real roots of \(P\) lie in
+\((-5,-4),(-1,-2/3),(0,1),(1,2)\). The Minkowski bound
+\(4!\sqrt{87781}/4^4<28\) reduces the ordinary class group
+calculation to the prime ideals of norm at most \(27\).
+At \(2,13,17\) the quartic is irreducible; at \(7\) it has two
+quadratic factors. Each prime in the following table has exactly one
+linear factor and an irreducible cubic factor. These assertions
+can be checked by reducing \(P\) modulo the indicated primes.
+\[
+\begin{array}{c|rrrrr}
+ p&3&5&11&19&23\\ \hline
+ \text{generator}&1+u&1-u&u^2-3&1+2u&2+u\\
+ \text{norm}&-3&-5&-11&19&-23
+\end{array}
+\]
+The prime above two is \((2)\), and the degree-three prime above
+three is the complement of the listed principal ideal in \((3)\).
+This exhausts the bound. In particular \(\mathfrak q\) has a generator.
+
+Put \(d=u(3u+2)\). The root intervals show that \(d\) is totally
+positive. Its norm is \(25\), and at \(5\) its reduction vanishes at
+the unique linear factor \(u=1\). Its odd valuations are all even.
+Hence the quadratic extension is unramified at all odd primes and
+real places. Locally at two,
+\(d/u^2=1+2b\) for \(b=1+u^{-1}\). The reduction
+\(\bar b=1+\bar u^2+\bar u^3\) is nonzero.
+A unit \(\alpha\) has principal-unit component \(1+2a\) times a
+root of unity of odd order. The odd-order factor is a square and
+\(\bar a=(\alpha^{15}-1)/2\bmod2\).
+In the ramified quadratic extension the element
+\(\pi=\sqrt{1+2b}-1\) is an Eisenstein uniformizer and the norm
+of \(x+y\pi\) is \(x^2-2xy-2by^2\).
+For a norm congruent to one modulo two, \(x\equiv1\bmod2\).
+Reducing modulo four gives the condition
+\(\bar a=\bar y+\bar b\bar y^2\). Conversely a solution of this
+congruence lifts to \(-y-by^2=a\) by Hensel's lemma. Thus
+\[
+ (d,\alpha)_2=(-1)^{\operatorname{Tr}(\bar b\bar a)}
+               =(-1)^{c_1}.
+\]
+Here the trace is the absolute field trace on \(\F_{16}\). For the last equality reduce in \(\F_2[U]/(U^4+U^3+1)\): the traces
+of \(\bar b\) times \(1,\bar u,\bar u^2,\bar u^3\) are \(0,1,0,0\).
+At \(\mathfrak q\) the Hilbert symbol for a generator is \(\tau_q\);
+at the remaining places away from two it is one. Reciprocity gives the
+claimed formula, including independence of the generator.
+
+The character has conductor exactly \(4\mathcal O\) since it is
+nontrivial on \(1+2\mathcal O_2\) and trivial on \(1+4\mathcal O_2\).
+As the ordinary class group is trivial, the finite ray group is the
+quotient of \((\mathcal O/4\mathcal O)^\times\), of order \(240\),
+by the image of the global units. The four units
+\(-1,-u,-1-u+u^2,-1+2u^2\) have norms \(1,1,-1,-1\). Adjoining
+their residues successively gives subgroups of orders \(2,30,60,120\).
+For a direct finite check, start with \(S=\{1\}\); for each listed
+\(g\) replace \(S\) by \(\{s g^j:s\in S,\ 0\le j<240\}\) in
+\((\Z/4\Z)[U]/(P)\). The quotient has order at most two. Reciprocity
+on global units shows that the nontrivial quadratic character above
+factors through that quotient, proving the assertion.
+\end{proof}
+
+\section{Parity of normalized central values}
+\label{sec:analytic-nonvanishing}
+\subsection{The period and the twist by \texorpdfstring{\(-31\)}{minus 31}}
+
+Let
+\[
+f(z)=\sum_{n\ge1}a_n e^{2\pi inz}
+\]
+be the normalized weight-two newform of $E_0$, and put
+\[
+F(z)=\sum_{n\ge1}\frac{a_n}{n}e^{2\pi inz}.
+\]
+Let $\Omega_-$ be the positive imaginary N\'eron
+period, so that the primitive purely imaginary period is $i\Omega_-$. Define
+\[
+s_m(a)=-\frac{\operatorname{Im}F(a/m)}{\Omega_-},
+\qquad (m,N)=1.
+\]
+
+We use the following integral normalization.
+The modular parametrization
+\[
+\phi:X_0(N)\longrightarrow E_0
+\]
+is normalized by $\phi(\infty)=O$.
+The Fricke eigenvalue is $+1$, so
+$\phi(W_Nz)=\phi(z)+\phi(0)$.
+Since $W_N^2=1$, the point $\phi(0)$ is rational
+$2$-torsion. The cubic $x^3-28x+1$ is
+irreducible over $\mathbb Q$, hence
+$E_0(\mathbb Q)[2]=0$ and $\phi(0)=O$.
+
+For $(m,N)=1$, the cusp $a/m$ is
+$\Gamma_0(N)$-equivalent to $0$. Thus
+$F(a/m)$ belongs to the period lattice of
+the modular parametrization.
+
+In Cremona's optimality table the entry for $351124\mathrm{a}1$
+has optimality code $1$ and Manin constant $1$ \cite{Cremona}.
+The listed equation is minimal. Thus $\phi^*(dx/(2y))=2\pi i f(z)\,dz$.
+The period lattice is rectangular because the cubic has three real roots.
+It follows that $s_m(a)\in\mathbb Z$.
+
+For a positive squarefree $m\equiv3\pmod4$
+prime to $N$, write
+\[
+I_m=
+\frac{\sqrt m\,L(E_0^{(-m)},1)}{2\Omega_-}.
+\]
+Let $\chi_m(a)=\left(\frac a m\right)$.
+The quadratic Gauss-sum formula and
+$s_m(-a)=-s_m(a)$ give
+\begin{equation}\label{eq:half-sum-new}
+I_m=\sum_{\chi_m(a)=-1}s_m(a).
+\end{equation}
+
+The finite arithmetic seed is
+\begin{equation}\label{eq:seed31-new}
+\boxed{I_{31}=12.}
+\end{equation}
+It can be checked independently using
+\begin{equation}\label{eq:seed-afe-new}
+I_{31}=
+\frac{\sqrt{31}}{\Omega_-}
+\sum_{n\ge1}\frac{a_n\chi_{-31}(n)}n
+\exp\left(-\frac{2\pi n}{31\sqrt N}\right).
+\end{equation}
+Here $L(E_0^{(-31)},1)=2\sum_{n\ge1}a_n\chi_{-31}(n)e^{-cn}/n$
+with $c=2\pi/(31\sqrt N)$, since the twist has conductor $31^2N$
+and root number $+1$ \cite[Prop.~2.11.2]{CremonaBook}.
+For good odd primes use
+$a_p=-\sum_{x\bmod p}(\frac{x^3-28x+1}{p})$.
+At $2,41,2141$ the coefficients are $0,-1,1$. Extend multiplicatively
+using $a_{p^{r+1}}=a_pa_{p^r}-\mathbf1_{p\nmid N}p\,a_{p^{r-1}}$.
+The following enclosures suffice.
+\[
+4.90214<L_{60000}<4.90216,\quad
+|L-L_{60000}|<0.000014286,\quad
+1.13724<\Omega_-<1.13726.
+\]
+To reproduce the first interval set $B=10^{40}$ and start with $[1,1]$.
+At each step multiply the last interval by $[d_-/B,d_+/B]$ and
+round the two endpoints outwards to multiples of $1/B$, where
+\begin{align*}
+d_- &= 9996580098134963369193586462710911559095,\\
+d_+ &= 9996580098134963369193586462711011524897.
+\end{align*}
+These bound $Be^{-c}$ using the consecutive degree $11$ and degree
+$10$ Taylor polynomials. Multiply the resulting $n$th interval by
+$2a_n\chi_{-31}(n)/n$ and sum through $n=60000$. The estimate
+$|a_n|\le d(n)\sqrt n\le2n$ bounds the tail in absolute value by
+$4 e^{-60001c}/(1-e^{-c})$.
+For the period let $e_1>e_2>e_3$ be the roots of $x^3-28x+1$.
+Bisect within $(5,6),(0,1),(-6,-5)$ to width $10^{-12}$ and use
+\[
+\Omega_-=\frac{\pi}{\sqrt{e_1-e_3}\,
+\mathrm{AGM}(1,\sqrt{(e_2-e_3)/(e_1-e_3)})}.
+\]
+Seven arithmetic and geometric mean steps bound the AGM between the
+last geometric and arithmetic means. The displayed intervals put $I_{31}$
+strictly between $11.99$ and $12.01$. Equation~\eqref{eq:half-sum-new}
+makes it an integer.
+
+\subsection{Fixed real circles and narrow ideal classes}
+
+Put
+\[
+\mathcal O=\mathbb Z[\sqrt N],
+\qquad \operatorname{disc}(\mathcal O)=4N,
+\]
+and let
+\[
+C=\operatorname{Cl}^{+}(\mathcal O)
+\]
+be its narrow proper ideal-class group.
+
+A primitive integral binary quadratic form of
+discriminant $4N$ can be written
+\[
+Q=[A,2B,C_0],\qquad B^2-AC_0=N.
+\]
+Associate the matrix
+\[
+J_Q=
+\begin{pmatrix}
+-B&-C_0\\ A&B
+\end{pmatrix},
+\qquad J_Q^2=NI.
+\]
+
+Primitivity gives cyclic Smith invariants
+$(1,N)$ for $J_Q$. Its kernel modulo $N$
+is therefore an intrinsic primitive line.
+After an integral change of coordinates,
+normalize this line to
+$(\mathbb Z/N)e_1$. Then
+\[
+N\mid A,\qquad N\mid B,\qquad
+C_0\in(\mathbb Z/N)^\times.
+\]
+An equivalence between two normalized forms
+preserves the intrinsic line. Its lower-left
+matrix entry is consequently divisible by $N$.
+Thus the normalized proper equivalence relation
+is the $\Gamma_0(N)$ relation.
+
+The usual form--ideal correspondence associates
+the proper ideal
+\[
+I_Q=(A,-B+\sqrt N)
+\]
+to $Q$. It identifies the normalized,
+oriented fixed-circle packet with the narrow
+ideal-class torsor $C$.
+We use positive oriented bases throughout. In the form--ideal
+correspondence a representative may be chosen with $A>0$, by
+moving a primitive vector in the positive cone to the first basis
+vector. To retain the normalized kernel line one can choose this
+vector with lower coordinate divisible by $N$, since such primitive
+directions are dense. For $A>0$ the oriented ideal basis has the
+same convention for every class.
+
+Let
+\[
+\iota=cW_N,\qquad c(z)=-\overline z.
+\]
+For a fixed circle represented by $J_Q$, the
+complex-conjugation identity for the real
+Fourier coefficients and the Fricke relation
+give
+\[
+\phi(\iota z)=\overline{\phi(z)}.
+\]
+At a point on the fixed circle, $\iota z$ is
+$\Gamma_0(N)$-equivalent to $z$. Hence
+$\phi(z)\in E_0(\mathbb R)$.
+
+The circle is connected, so its image has a
+well-defined component in
+\[
+E_0(\mathbb R)/E_0(\mathbb R)^0
+\simeq\mathbb F_2.
+\]
+Write this component as $v(g)$, where
+$g\in C$ is the corresponding narrow class.
+
+For a fixed slope $Na^2\equiv1\pmod m$,
+the circle is associated with
+\[
+Q_{m,a}
+=\left[Nm,-2Na,\frac{Na^2-1}{m}\right]
+\]
+and
+\[
+J_{m,a}=
+\begin{pmatrix}
+Na&-(Na^2-1)/m\\
+Nm&-Na
+\end{pmatrix}.
+\]
+Writing $J_0=\left(\begin{smallmatrix}0&1\\N&0\end{smallmatrix}\right)$
+gives $J_QJ_0^{-1}=\left(\begin{smallmatrix}-C_0&-B/N\\B&A/N\end{smallmatrix}\right)\in\Gamma_0(N)$.
+Thus $z\mapsto J_Q\bar z$ is a lift of $\iota$.
+For $J_{m,a}$ the image of $\infty$ is $a/m$. Integrating
+the Fricke and conjugation identities gives
+$F(J_{m,a}\bar z)=\overline{F(z)}+F(a/m)$.
+On the fixed circle this yields
+\[
+2\operatorname{Im}F(z)
+=\operatorname{Im}F(a/m)
+\]
+at a fixed point $z$.
+
+Because the real elliptic period lattice is
+rectangular and has two real components,
+the preceding $2$-local normalization gives
+\begin{equation}\label{eq:component-symbol-new}
+\boxed{
+v([I_{m,a}])=s_m(a)\pmod2.
+}
+\end{equation}
+Orientation reversal changes the sign of
+the period but not its parity.
+
+\subsection{The Hecke fixed-circle relation}
+
+\begin{lemma}\label{lem:hecke-circle-new}
+Let $\ell\nmid2N$ be a rational prime split
+in $\mathbb Q(\sqrt N)$, and write
+\[
+\ell\mathcal O=\mathfrak l\overline{\mathfrak l},
+\qquad t=[\mathfrak l]\in C.
+\]
+Then
+\begin{equation}\label{eq:hecke-relation-new}
+a_\ell v(g)=v(gt)+v(gt^{-1})
+\quad\text{in }\mathbb F_2
+\end{equation}
+for every $g\in C$.
+\end{lemma}
+
+\begin{proof}
+The Hecke correspondence has $\ell+1$
+cyclic index-$\ell$ neighbors.
+For
+\[
+d_b=\begin{pmatrix}1&b\\0&\ell\end{pmatrix},
+\]
+direct multiplication gives
+\[
+d_bJ_Qd_b^{-1}
+=
+\begin{pmatrix}
+-B+Ab&
+-(Ab^2-2Bb+C_0)/\ell\\
+\ell A&B-Ab
+\end{pmatrix}.
+\]
+At a generic point of the circle this neighbor is invariant precisely when
+\[
+Ab^2-2Bb+C_0\equiv0\pmod\ell.
+\]
+The discriminant of this congruence is
+$4(B^2-AC_0)=4N$.
+Since $\ell$ splits and $\ell\nmid2N$,
+the action has exactly two invariant lines
+in $\mathbb P^1(\mathbb F_\ell)$, including
+the line at infinity when appropriate.
+
+To track orientation, multiplication by \(\sqrt N\) on the column
+basis \((A,B+\sqrt N)\) has matrix \(J_Q\). Its lattice is the
+conjugate of \(I_Q=(A,-B+\sqrt N)\), since changing the sign of
+the second generator preserves the lattice. With \(A>0\), conjugation
+inverts the narrow ideal class. Inverting the classes interchanges
+the two labels below. On the \(I_Q\) lattice the corresponding
+invariant index-\(\ell\) sublattices are
+$\mathfrak l I_Q$ and
+$\overline{\mathfrak l}I_Q$.
+They represent $gt$ and $gt^{-1}$,
+because the positive principal ideal
+$(\ell)$ identifies
+$[\overline{\mathfrak l}]$ with $t^{-1}$
+in the narrow class group.
+
+Every other neighbor belongs to a two-element
+orbit under the real involution.
+Its two elliptic images are $P$ and
+$\overline P$. Their sum belongs to
+$E_0(\mathbb R)^0$: the norm map
+$P\mapsto P+\overline P$ has connected image
+containing the identity.
+
+Hence the nonfixed pairs contribute zero
+to the real component group.
+Hecke equivariance of the modular
+parametrization gives
+\[
+\sum_{\text{Hecke neighbors}}\phi(P')
+=[a_\ell]\phi(P).
+\]
+Reducing to components leaves precisely
+the two fixed neighbors, proving
+\eqref{eq:hecke-relation-new}.
+
+No diamond translate occurs: the
+correspondence is on $X_0(N)$, and the
+intrinsic radical line modulo $N$ is
+preserved. The narrow orientation is
+accounted for by the two inverse ideal
+classes.
+\end{proof}
+
+\subsection{Rigidity from the single seed}
+
+For $t\in C$, let $S_t$ denote translation
+by $t$ on functions $C\to\mathbb F_2$.
+
+For every $t$, Chebotarev in the narrow
+ring-class extension supplies a good split
+rational prime $\ell$ whose chosen prime
+ideal represents $t$. Put
+$\delta_t=a_\ell\bmod2$ for one such choice.
+Lemma~\ref{lem:hecke-circle-new} gives
+\[
+(S_t+S_{t^{-1}})v=\delta_t v.
+\]
+
+The base fixed circle is represented by
+\[
+Q_{1,0}=[N,0,-1],\qquad
+I_0=(N,\sqrt N)=(\sqrt N)\mathcal O.
+\]
+Write $g_0=[I_0]$.
+This is a principal ideal representing
+a nontrivial narrow class of order two.
+Indeed, $\sqrt N$ has opposite signs in
+the two real embeddings, and
+$x^2-Ny^2=-1$ is impossible modulo $4$
+for integers $x,y$.
+Hence no unit changes its generator into
+a totally positive one.
+
+At $\ell=31$, the fixed-line equation is
+\[
+Na^2\equiv1\pmod{31}.
+\]
+Its solutions are
+\[
+a=9,\qquad a=22=-9\pmod{31}.
+\]
+The corresponding ideals satisfy
+\[
+I_{31,a}=(31N,Na+\sqrt N)
+=(\sqrt N)\mathfrak l_a,
+\]
+where
+\[
+\mathfrak l_a=(31,1+a\sqrt N)
+\]
+is a prime ideal of norm $31$.
+The two $\mathfrak l_a$ are conjugate.
+Thus their narrow classes are exactly
+\[
+g_0u,\qquad g_0u^{-1},
+\qquad u=[\mathfrak l_{31,9}].
+\]
+
+The character $\chi_{-31}$ takes value
+$-1$ at $22$ and $+1$ at $9$.
+For any unit $a\bmod m$, take
+$\gamma=\left(\begin{smallmatrix}\alpha&a\\N\beta&m\end{smallmatrix}\right)
+\in\Gamma_0(N)$. Then
+$F(\gamma W_Nz)=F(z)+F(a/m)$.
+At $z=(\gamma W_N)^{-1}\infty=\beta/m$ this gives
+$F(\beta/m)=-F(a/m)$, where $\beta\equiv-(Na)^{-1}\pmod m$.
+Conjugation consequently gives $s_m((Na)^{-1})=s_m(a)$.
+This Fricke involution pairs
+all nonfixed nonresidue terms in
+\eqref{eq:half-sum-new}; each pair
+contributes twice an integral symbol.
+Therefore
+\[
+I_{31}=s_{31}(22)+2B_{31},
+\qquad B_{31}\in\mathbb Z_{(2)}.
+\]
+The exact seed $I_{31}=12$ implies
+\[
+s_{31}(22)\equiv0\pmod2.
+\]
+Since $s_{31}(9)=-s_{31}(22)$,
+equation \eqref{eq:component-symbol-new}
+gives
+\[
+v(g_0u)=v(g_0u^{-1})=0.
+\]
+
+Direct point counting gives
+\[
+a_{31}(E_0)=-7\equiv1\pmod2.
+\]
+Lemma~\ref{lem:hecke-circle-new}, applied
+at $g_0$, consequently gives
+\[
+v(g_0)=v(g_0u)+v(g_0u^{-1})=0.
+\]
+
+The remaining argument is purely algebraic.
+In characteristic two,
+\[
+S_{tu}+S_{(tu)^{-1}}
+=(S_u+S_{u^{-1}})S_t
++S_{u^{-1}}(S_t+S_{t^{-1}}).
+\]
+Since $\delta_u=1$, the Hecke relations
+give
+\[
+S_tv=\delta_{tu}v+\delta_tS_{u^{-1}}v.
+\]
+Evaluate at $g_0$. Both terms on the
+right vanish, hence
+\[
+v(g_0t)=0
+\]
+for every $t\in C$.
+Therefore
+\begin{equation}\label{eq:vzero-new}
+\boxed{v\equiv0.}
+\end{equation}
+
+This proves that every primitive fixed-circle
+modular symbol of discriminant $4N$ is even.
+
+For every fundamental $D=-m$ in the local
+type of the seed, the Fricke
+involution
+\[
+a\longmapsto(Na)^{-1}\pmod m
+\]
+preserves the nonresidue set, since
+$\chi_D(N)=1$.
+Nonfixed orbits contribute even integers.
+Fixed orbits contribute even integers by
+\eqref{eq:vzero-new}.
+Thus
+\begin{equation}\label{eq:evenness-new}
+\boxed{I_m\in2\mathbb Z}
+\end{equation}
+for every fundamental $D=-m$ with
+\[
+m\equiv7\pmod8,\quad(m,N)=1,\quad
+\left(\frac D{41}\right)
+=\left(\frac D{2141}\right)=1.
+\]
+
+There is also an arithmetic anchor for the parity step alone.
+The point $(144,917)$ lies on $E_0^{(-23)}$, and the
+$x$-coordinate of its double is $319419172/840889$ which is not an integer. Nagell--Lutz implies that the point has infinite order.
+The analytic-rank-zero theorem for modular elliptic curves gives
+$L(E_0^{(-23)},1)=0$ by contraposition \cite{Wiles}.
+The fixed slopes at $23$ are $2$ and $21$, of opposite quadratic
+characters, and $a_{23}=-5$. The same argument at $23$ gives
+$v\equiv0$ without any numerical evaluation of a central value.
+The nonzero value at $31$ is still used to normalize the theta series.
+
+\section{The analytic rank-zero subfamily}
+\subsection{The half-integral-weight form}
+
+We now apply Sirolli--Tornar\'ia,
+\emph{Effective construction of Hilbert
+modular forms of half-integral weight},
+Theorem 9.2 and Proposition 5.11 \cite{ST}.
+
+Take weight $k=0$ and the local type
+\[
+\gamma(\infty)=-1,\qquad
+\gamma(2)=\gamma(41)=\gamma(2141)=+1.
+\]
+The Atkin--Lehner signs of $f$ are
+\[
+\varepsilon_f(2)=-1,\qquad
+\varepsilon_f(41)=+1,\qquad
+\varepsilon_f(2141)=-1.
+\]
+They satisfy the sign condition (9.1)
+of that theorem. The level $N$ is not
+a square.
+
+The theorem constructs a genuine
+holomorphic cuspidal eigenform
+\[
+h(z)=\sum_{n\ge1}b(n)e^{2\pi inz}
+\]
+of weight $3/2$, whose level is
+$4NN'N''$ with $N',N''$ supported only
+at primes dividing $N$.
+In particular, its level is prime to $31$.
+
+For all fundamental discriminants
+$D=-m$ in the specified type, prime to $N$,
+equation (9.3) gives
+\[
+\sqrt m\,L(E_0^{(-m)},1)=C_\gamma|b(m)|^2,
+\qquad C_\gamma>0,
+\]
+with the same positive constant for
+every such $m$.
+The seed \eqref{eq:seed31-new} proves
+$b(31)\ne0$.
+
+Choose the auxiliary parameter in the
+theta construction prime to $31$.
+The auxiliary nonvanishing choice in \cite[Theorem~6.9]{ST}
+permits including \(31\) among the finite places at which the
+auxiliary discriminant is a unit.
+
+At weight zero, the relevant quaternionic
+Brandt operators have rational matrices
+and the Hecke eigenvalues of $E_0$ are
+rational. The unique invariant eigenline
+preceding Lemma 6.7 may therefore be
+represented by a rational vector.
+
+The type-I weights take values in
+$\{0,\pm1\}$.
+For the type-II weights choose the genuine
+odd character of conductor $4$ at $2$,
+and an odd quartic character at $2141$.
+Such a quartic character exists because
+$2141\equiv5\pmod8$.
+All their values lie in
+$\{0,\pm1,\pm i\}$.
+The remaining ideal-class weights are
+rational.
+
+Consequently the genuine theta form
+can be scaled so that
+\[
+b(n)\in\mathbb Q(i)
+\quad\text{for every }n.
+\]
+
+
+Normalize by
+\[
+B(n)=\frac{b(n)}{b(31)},\qquad B(31)=1.
+\]
+The absolute-square identity gives
+\begin{equation}\label{eq:absolute-new}
+B(m)\overline{B(m)}=\frac{I_m}{12}
+\end{equation}
+for every fundamental index of the type.
+
+By \eqref{eq:evenness-new},
+\[
+v_2(I_m/12)\ge-1
+\]
+when $I_m\ne0$.
+The field $\mathbb Q(i)$ has a unique
+prime above $2$, fixed by complex
+conjugation. Therefore
+\[
+2v_2(B(m))
+=v_2(B(m)\overline{B(m)})\ge-1,
+\]
+so
+\begin{equation}\label{eq:dyadic-lattice-new}
+\boxed{
+B(m)\in(1+i)^{-1}\mathbb Z_2[i].
+}
+\end{equation}
+The assertion is immediate when $B(m)=0$.
+
+
+
+\subsection{Two integral functionals}
+For \(\lambda=a+bi\in\Q(i)\), set \(T_+(\lambda)=a+b\) and
+\(T_-(\lambda)=a-b\). Both send \(1\) to \(1\). More precisely, for
+\(U,V\in\Z_2\),
+\[
+ T_+\left(\frac{U+Vi}{1+i}\right)=V,\qquad
+ T_-\left(\frac{U+Vi}{1+i}\right)=U .
+\]
+Thus each functional takes the lattice in \eqref{eq:dyadic-lattice-new}
+to \(\Z_2\). They are rational traces after multiplication by
+\((1-i)/2\) and \((1+i)/2\), respectively.
+\subsection{Sieve, square indices and a weight-two form}
+
+Let $f_\ell$ denote the auxiliary conductor
+in the theta construction, chosen prime
+to $31$, and set
+\[
+M=8\cdot41\cdot2141\cdot\operatorname{rad}(f_\ell).
+\]
+Then $(M,31)=1$.
+
+Retain only indices
+\[
+n\equiv31\pmod M.
+\]
+Since $31$ is a unit modulo $M$, character orthogonality expresses
+the projection of the normalized $h$ as
+\[
+\varphi(M)^{-1}\sum_{\psi\bmod M}
+\overline{\psi(31)}\, (h\otimes\psi).
+\]
+The common $\Gamma_1$-level has prime support in the level of $h$
+and $M$, hence is prime to $31$.
+
+Write a retained index as
+\[
+n=mt^2,\qquad m\text{ squarefree}.
+\]
+Because $(n,M)=1$, every prime dividing
+$t$ is prime to $2Nf_\ell$.
+Also $t$ is odd, so
+\[
+m\equiv n\equiv7\pmod8.
+\]
+The quadratic symbols of $-m$ at
+$41$ and $2141$ agree with those of
+$-n=-31$ multiplied by a local square.
+Thus $D=-m$ is fundamental and belongs
+to the same local type as $-31$.
+
+Proposition 5.11 gives the good
+$T(p^2)$ relations for the original
+genuine form. Their coefficient
+recurrences involve the integral Hecke
+eigenvalues $a_p(E_0)$, values of the
+finite-order nebentypus, and integral
+powers of $p$; no division by $p$
+occurs.
+
+Iterating these relations along the
+square factors of $t$ preserves the
+lattice \eqref{eq:dyadic-lattice-new}.
+Consequently
+\[
+B(n)\in(1+i)^{-1}\mathbb Z_2[i]
+\]
+at every retained index, not only
+at fundamental indices.
+
+Write $G$ for the sieved form with coefficients $B(n)$ at the retained
+indices and zero elsewhere. Put $\theta(z)=\sum_{r\in\mathbb Z}q^{r^2}$,
+$q=e^{2\pi iz}$. The product $G\theta$ is a weight-two cusp form on a
+$\Gamma_1$-level prime to $31$ (the theta multiplier to the fourth
+power is trivial on a common subgroup). Fix \(T=T_+\) or \(T=T_-\) and apply it coefficientwise
+to $G\theta$ to obtain \(H=\sum_{n\ge1}A(n)q^n\).
+Coefficientwise conjugation preserves the integral-weight cusp space
+on the common \(\Gamma_1\)-level, hence \(H\) is a cusp form there. Since $\theta$ has
+rational integral coefficients, $H=\theta\sum_n T([q^n]G)q^n$.
+In particular all $A(n)$ are rational and $2$-integral, and
+\[
+ A(n)\equiv T([q^n]G)\pmod2,\qquad A(31)\equiv1\pmod2.
+\]
+
+\subsection{Finite Frobenius transfer}
+
+We follow the finite Galois argument of Ono--Skinner \cite{OS}
+for prime coefficients of an integral-weight form.
+
+For completeness, enlarge the coefficient
+field and decompose $H$ in characteristic
+zero into normalized newforms and
+oldforms:
+\[
+H=\sum_j\lambda_j h_j(d_jz).
+\]
+At a prime $p$ away from the level,
+oldform terms with $d_j>1$ do not
+contribute to the coefficient at $q^p$.
+
+Fix a place over $2$ in the common coefficient field, and choose $k$
+such that all $2^k\lambda_j$ are integral there.
+The traces of the integral Deligne
+representations attached to the $h_j$,
+retained modulo a sufficiently deep
+power of the primes above $2$, determine
+\[
+A(p)\pmod2.
+\]
+The depth is chosen before division by
+the coefficients' denominators.
+
+It follows that there is a finite
+Galois extension $L_H/\mathbb Q$,
+unramified at $31$, such that
+$A(p)\bmod2$ depends only on the
+conjugacy class of
+$\operatorname{Frob}_p$ in
+$\operatorname{Gal}(L_H/\mathbb Q)$
+for primes away from the level.
+
+In particular, any prime with the
+same Frobenius class as $31$ has
+\[
+A(p)\equiv A(31)\equiv1\pmod2.
+\]
+
+To impose eligibility and the Fisher
+sign simultaneously, let $L_F$ be the
+Galois closure of the quartic field
+defined by
+\[
+G_1(x,1)=-16x^4-24x^3+24x^2+8x-1,
+\]
+with the square roots of
+$r(3r+1)$ at all four quartic roots
+adjoined.
+
+The discriminant of the quartic and
+the resultant with $r(3r+1)$ are
+prime to $31$. Thus $L_F$ is
+unramified at $31$.
+Its Frobenius action records the
+unique fixed quartic root and the
+quadratic Fisher sign.
+
+Form the finite Galois compositum
+\[
+L=L_{H_+}L_{H_-}L_F\mathbb Q(\zeta_M),
+\]
+where \(H_\pm\) are the two forms constructed with \(T_\pm\).
+Every factor is unramified at \(31\).
+
+Choose the conjugacy class of
+$\operatorname{Frob}_{31}$ in
+$\operatorname{Gal}(L/\mathbb Q)$.
+Chebotarev gives a positive-density
+set $\mathcal P$ of primes belonging
+to this class.
+
+Every $p\in\mathcal P$ satisfies
+\[
+p\equiv31\pmod M,
+\]
+has the same $(1)(3)$ quartic
+Frobenius type as $31$, and has
+the same Fisher sign:
+\[
+\tau_p=\tau_{31}=-1.
+\]
+Thus $p$ is eligible.
+
+For each of the two forms the coefficient at \(p\) is congruent
+modulo two to the coefficient at \(31\). It follows that
+\(T_+(B(p))\) and \(T_-(B(p))\) are both odd. Write
+\(B(p)=(U+Vi)/(1+i)\) with \(U,V\in\Z_2\). Both \(U\) and \(V\)
+are odd, whence \(U^2+V^2\equiv2\bmod8\). In particular,
+\[
+ B(p)\overline{B(p)}=(U^2+V^2)/2\in\Z_2^\times .
+\]
+Equation~\eqref{eq:absolute-new} now gives \(v_2(I_p)=v_2(12)=2\),
+and the central value is nonzero. Theorem~\ref{main} supplies the
+algebraic conclusions. This proves Theorem~\ref{thm:positive-density-analytic}.
+
+\section{The local factors in the leading-term formula}
+\label{sec:local-bsd}
+Write \(\Omega(E_q)=\int_{E_q(\mathbb R)}|\omega_q|\), including
+both real components, for the period of a minimal differential.
+The discriminant of the given short model is \(16\cdot87781\,q^6\).
+At each prime its valuation is below twelve, so the model is
+minimal there. Under the complex isomorphism from \(E_0\) to the
+twist by \(-q\), the pullback of \(dx/(2y)\) is
+\((\sqrt{-q})^{-1}dx/(2y)\). The primitive imaginary period on \(E_0\)
+therefore becomes the primitive real period on the identity component
+of \(E_q\). Its cubic has three real roots. Consequently
+\[
+ \Omega(E_q)=2\Omega_-/\sqrt q,\qquad
+ L(E_q,1)/\Omega(E_q)=I_q .
+\]
+
+At \(41\) and \(2141\) the discriminant has valuation one, giving
+type \(I_1\) and Tamagawa number one. At two the twist is locally
+isomorphic to \(E_0\). Translating \(y=Y+1\) on \(E_0\) gives
+\(Y^2+2Y=x^3-28x\). Here \(a_6=0\), \(v_2(b_8)=4\),
+and \(v_2(b_6)=2\). The type IV step of Tate's algorithm has
+splitting polynomial \(T^2+T\) over \(\F_2\), so \(c_2=3\).
+At the odd prime \(q\) the type \(I_0^*\) step gives one plus the
+number of residue roots of \(T^3-28T-1\). This cubic is irreducible
+by the resolvent calculation in Section~3, so \(c_q=1\)
+\cite[\S7]{Tate}. The other finite primes have good reduction.
+
+For clarity we also determine the entire rational torsion subgroup.
+Both \(3\) and \(11\) are good. Counting points on \(E_0\) over
+\(\F_3\) and \(\F_{11}\) gives \(7\) and \(11\), respectively.
+A quadratic twist at those primes can therefore have orders
+\(7\) or \(1\), and \(11\) or \(13\), respectively. These two
+sets of orders are pairwise coprime. Prime-to-residue-characteristic
+torsion injects under good reduction, and the possible orders at \(11\)
+exclude \(3\)-torsion while those at \(3\) exclude \(11\)-torsion.
+Thus \(E_q(\Q)_{\mathrm{tors}}=0\).
+
+\begin{corollary}
+For every \(q\) in Theorem~\ref{thm:positive-density-analytic}, both
+sides of the rank-zero BSD leading-term formula have \(2\)-adic
+valuation two:
+\[
+ v_2\!\left(\frac{L(E_q,1)}{\Omega(E_q)}\right)
+ =
+ v_2\!\left(\frac{\#\Sha(E_q/\Q)\prod_p c_p}
+                  {\# E_q(\Q)_{\rm tors}^{\,2}}\right)=2.
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:positive-density-analytic} gives \(v_2(I_q)=2\).
+Analytic rank zero implies finiteness of \(\Sha\) by the classical
+rank-zero theorem for modular elliptic curves \cite{Wiles}.
+Theorem~\ref{main} gives \(\#\Sha[2^\infty]=4\); the local product
+is \(3\) and the torsion subgroup is trivial. These give the
+right-hand valuation independently. In particular \(I_{31}=12\)
+gives \(L(E_{31},1)/(3\Omega(E_{31}))=4\).
+\end{proof}
+The analytic proof exhibits the class of \(31\) in a finite
+extension; the degree of that extension, and thus the density of
+this more restrictive Frobenius condition, have not been computed.
+
+\section*{Use of AI}
+The mathematical derivations, reconstruction from the research
+record, numerical checks, and preparation of the manuscript used
+ChatGPT and Codex. The proof checks described here were internal.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{BPT}
+D. Barrera Salazar, A. Pacetti and G. Tornar\'ia,
+\emph{On $2$-Selmer groups and quadratic twists
+of elliptic curves},
+\href{https://arxiv.org/abs/2001.02263}{arXiv:2001.02263}, version 3 (2020).
+In particular Definition 1.6, Theorem 1.8,
+Theorem 2.16 and Theorem 3.7.
+
+\bibitem{Fisher}
+T. Fisher,
+\emph{On binary quartics and the Cassels--Tate pairing},
+Research in Number Theory \textbf{8} (2022),
+article 74.
+\href{https://doi.org/10.1007/s40993-022-00376-z}{doi:10.1007/s40993-022-00376-z}.
+In particular Theorem 3.1 and Remark 3.2.
+
+\bibitem{ST}
+N. Sirolli and G. Tornar\'ia,
+\emph{Effective construction of Hilbert modular forms of half-integral weight}.
+\href{https://arxiv.org/abs/2107.04483}{arXiv:2107.04483}.
+Proposition~5.11, Lemma~6.7 and Theorems~6.9, 9.2.
+
+\bibitem{OS}
+K. Ono and C. Skinner,
+\emph{Non-vanishing of quadratic twists of modular $L$-functions},
+Invent. Math. \textbf{134} (1998), 651--660.
+\href{https://uva.theopenscholar.com/files/ken-ono/files/037.pdf}{Authors' paper}.
+
+\bibitem{Cremona}
+J. E. Cremona, \emph{Elliptic curve data},
+\href{https://github.com/JohnCremona/ecdata/blob/master/opt_man/opt_man.350000-359999}{optimality table for conductor $351124$}
+and \href{https://johncremona.github.io/ecdata/manin.txt}{Manin constants and optimal curves}.
+
+\bibitem{CremonaBook}
+J. E. Cremona, \emph{Algorithms for Modular Elliptic Curves},
+\href{https://johncremona.github.io/book/fulltext/chapter2.pdf}{Chapter~II}, Proposition~2.11.2.
+
+\bibitem{Wiles}
+A. Wiles, \emph{The Birch and Swinnerton-Dyer Conjecture},
+\href{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}{official Clay problem description}.
+See the known rank-zero implication and references therein.
+
+\bibitem{Smith} A.~Smith, \emph{Governing fields and statistics for
+4-Selmer groups and 8-class groups},
+\href{https://arxiv.org/abs/1607.07860}{arXiv:1607.07860}.
+\bibitem{Morgan} A.~Morgan, \emph{Hasse principle for Kummer varieties
+in the case of generic 2-torsion}, Proc. London Math. Soc. (2025),
+\href{https://doi.org/10.1112/plms.70066}{doi:10.1112/plms.70066}.
+\bibitem{Tate} J.~Tate, \emph{Algorithm for determining the type of a singular fiber
+in an elliptic pencil}, Modular Functions of One Variable IV (1975),
+\href{https://wstein.org/Tables/antwerp/tate/tate.pdf}{author's algorithm}.
+\bibitem{OAI-converse} OpenAI, \emph{Goldfeld's analytic density conjecture and the \(2\)-converse for elliptic curves}, \href{https://github.com/openai/math/tree/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026}{OpenAI Math Release preprint}, 7 October 2026.
+\bibitem{OAI-two} OpenAI, \emph{The two-primary Birch--Swinnerton-Dyer formula in Selmer corank at most one}, \href{https://github.com/openai/math/tree/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026}{OpenAI Math Release preprint}, 6 October 2026.
+\bibitem{OAI-full} OpenAI, \emph{Exact Birch--Swinnerton-Dyer formula from low Selmer corank}, \href{https://github.com/openai/math/tree/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026}{OpenAI Math Release preprint}, 7 October 2026.
+\end{thebibliography}
+\end{document}
+
