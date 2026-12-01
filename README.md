@@ -2,6 +2,8 @@
 
 **Ranks and central values in a family of prime quadratic twists.** [Read the manuscript](BSD.pdf) · [LaTeX source](BSD.tex)
 
+**A sharp rank bound for lattice cohomology classes of order p⁴.** This companion to the integral-annihilator paper develops the mixed-characteristic argument and a sharp integral Fourier-support bound. Historical priority remains unresolved. [PDF](a4_lattice_rank_bound.pdf) · [LaTeX](a4_lattice_rank_bound.tex).
+
 [admin@cosmosgeek.org](mailto:admin@cosmosgeek.org) · [b321014@iiit-bh.ac.in](mailto:b321014@iiit-bh.ac.in)
 
 [Download the source archive](bsd-research-history.zip). It preserves the recovered research records and a snapshot of replies from 28 conversations in the original ChatGPT BSD project. The records include corrections, conjectures, and failed approaches. The archive and manuscripts are public.

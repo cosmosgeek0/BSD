@@ -1,0 +1,839 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zp}{\mathbf Z_p}
+\newcommand{\Qp}{\mathbf Q_p}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\len}{\operatorname{length}_{\Zp}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\Aassert}[1]{\mathrm A_{#1}}
+\numberwithin{equation}{section}
+\title{A sharp rank bound for lattice cohomology classes of order {\normalsize\(p^4\)}}
+\author{\texttt{admin@cosmosgeek.org}\and\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a finite abelian $p$-group and $M$ a finite free
+$\mathbf Z_p$-module with $G$-action. We prove that an element of order
+$p^4$ in $H^1(G,M)$ forces
+$\rk M-\rk M^G\ge p^4-1$. The bound is attained by a cyclic augmentation
+lattice. The main result is stronger: every invariant-free rational
+representation of dimension less than $p^4-1$ has an integral group-ring
+annihilator of augmentation $p^3$. The proof combines finite projective
+geometry, interpolation in integral evaluation algebras, and a
+mixed-characteristic norm-vanishing lemma. All arguments include $p=2$.
+We also obtain a sharp integral Fourier-support bound in four prescribed
+valuation ranges and a torsion-qualified rank-growth obstruction for
+Weil--Ch\^atelet classes split by abelian $p$-extensions.
+\end{abstract}
+
+\section{Statement and relation to earlier results}
+
+Throughout, $p$ is any prime, and $\eps:\Zp[G]\to\Zp$ is augmentation.
+A lattice means a finite free $\Zp$-module. Group actions are left actions.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite abelian $p$-group and let $V$ be a finite-dimensional
+$\Qp[G]$-module. If
+\[
+ V^G=0,\qquad \dim_{\Qp}V<p^4-1,
+\]
+then there is $f\in\Zp[G]$ such that
+\[
+ fV=0,\qquad \eps(f)=p^3.
+\]
+No faithfulness assumption is required.
+\end{theorem}
+
+\begin{corollary}\label{cor:rank}
+If $G$ is a finite abelian $p$-group and $M$ is a lattice with $G$-action,
+then
+\[
+ \rk M-\rk M^G<p^4-1\quad\Longrightarrow\quad p^3H^1(G,M)=0.
+\]
+Consequently, an element of order $p^4$ in $H^1(G,M)$ implies
+$\rk M-\rk M^G\ge p^4-1$. The threshold is sharp.
+\end{corollary}
+
+The closest maximal-exponent precedent is Adem's
+\cite[Theorem~1.1 and Corollaries~1.3--1.4]{Adem}. His hypothesis is that
+the relevant Tate cohomology has exponent $|G|$. In degree one for a
+$p$-group, the resulting modular syzygy has dimension $|G|-1$.
+The hypothesis in Corollary~\ref{cor:rank} instead prescribes order $p^4$
+while allowing $|G|$ to be arbitrarily large. These are different
+conditions. Restriction to a subgroup of order $p^4$ need not preserve
+the order of a given class; see Remark~\ref{rem:restriction}.
+
+The irreducible-lattice computations of Drozd--Plakosh
+\cite[Corollary~4.2]{DP} give elementary $p$-torsion in this setting.
+Here the issue is the larger exponent allowed by integral gluing of
+different rational constituents. Symonds's invariant in
+\cite[Theorem~1.4]{Symonds} measures scalar factorizations of a lattice
+identity through projective lattices; it is not the exponent of
+$H^1(G,M)$. The field-valued uncertainty inequality of
+Borello--Willems--Zini \cite[Theorem~2.4]{BWZ} uses coefficient support.
+Our Fourier consequence uses the valuation of augmentation instead.
+These comparisons delimit the statements being used; we make no
+priority claim on the basis of this bounded literature comparison.
+
+The proof establishes the analogous annihilator assertions through
+exponent parameter four. It does not establish them for every parameter,
+and the arithmetic application is a lower rank bound in the actual
+splitting field. No finiteness assertion for Tate--Shafarevich groups or
+comparison with an analytic rank is used or deduced.
+
+\section{Characters, finite geometry, and group reduction}
+
+Write
+\[
+ \Nm_q(T)=1+T+\cdots+T^{q-1},\qquad
+ \Phi_{p^j}(T)=\Nm_p(T^{p^{j-1}}).
+\]
+For a subgroup $H$, write $N_H=\sum_{h\in H}h$.
+A \emph{rational type of order $p^j$} means a Galois orbit of characters
+$G\to\mu_{p^j}$ with image of order $p^j$. Its rational irreducible
+representation has dimension
+\begin{equation}\label{eq:cost}
+ \varphi(p^j)=p^{j-1}(p-1).
+\end{equation}
+Indeed, $\Phi_{p^j}(X+1)$ is Eisenstein at $p$.
+The group algebra is semisimple over $\Qp$. Removing repeated copies of
+an irreducible constituent does not change its annihilator and only
+decreases dimension. We may therefore discard multiplicities whenever
+we count types.
+
+Let $\Aassert m$ denote the assertion that every invariant-free $V$ with
+$\dim V<p^m-1$ admits an integral annihilator of augmentation $p^{m-1}$.
+The assertion $\Aassert1$ is immediate from \eqref{eq:cost}: such a $V$
+is zero. The zero representation can always be annihilated by the
+requested scalar.
+
+\begin{lemma}[Projective avoidance]\label{lem:avoid}
+Let $E$ be an $r$-dimensional $\Fp$-space, with $r\ge k$. If fewer than
+$1+p+\cdots+p^k$ projective points in $E^*$ are specified, there is a
+$k$-plane $U\subseteq E$ on which every specified functional restricts
+nontrivially.
+\end{lemma}
+\begin{proof}
+Construct $W\subseteq E^*$ avoiding the specified projective points.
+Suppose $\dim W=d<r-k$. The quotient $E^*/W$ has dimension at least
+$k+1$, so it has at least $1+p+\cdots+p^k$ projective directions. The
+specified points project to nonzero directions and exclude fewer than
+this number. Adjoin a lift of a remaining direction. Iterating gives
+$\dim W=r-k$; take $U=W^\perp$.
+\end{proof}
+
+We will also use two elementary covering facts. At most $p$ linear
+hyperplanes cannot cover $\Fp^r$, since their common origin gives the
+upper bound $1+p(p^{r-1}-1)<p^r$ for their union. Fewer than $p$ affine
+hyperplanes cannot cover. If exactly $p$ affine hyperplanes cover, their
+sizes force them to be pairwise disjoint, hence parallel.
+
+\begin{lemma}[Reduction]\label{lem:reduce}
+Assume $\Aassert{m-1}$, where $m\ge2$. To prove $\Aassert m$, after
+removing a possible order-$p^m$ type it suffices to consider
+$G=(C_{p^{m-1}})^{m-1}$.
+\end{lemma}
+\begin{proof}
+No type of order greater than $p^m$ can occur. There is at most one
+order-$p^m$ constituent, counting multiplicity, because
+$2\varphi(p^m)\ge p^m>\dim V$. Its complement has dimension less than
+$p^{m-1}-1$. Multiply an annihilator furnished by $\Aassert{m-1}$ by
+$\Phi_{p^m}(g)$, choosing $g$ primitive on that type.
+
+Otherwise the action factors through a group of exponent at most
+$p^{m-1}$. Inflate to $G_0=(C_{p^{m-1}})^r$, with $r\ge m-1$.
+The strict dimension bound and \eqref{eq:cost} imply
+\begin{equation}\label{eq:budgetgeneral}
+ \frac{\dim V}{p-1}\le p+p^2+\cdots+p^{m-1}.
+\end{equation}
+Thus Lemma~\ref{lem:avoid} supplies an $(m-1)$-plane
+$U\subseteq G_0/pG_0$ on which no order-$p$ type is trivial.
+The number of higher types is at most
+$1+p+\cdots+p^{m-2}<p^{m-1}$.
+
+Choose a basis of $U$ and vary its lifts independently. An order-$p^j$
+type whose primitive reduced functional is nonzero on $U$ is already
+nontrivial on the generated subgroup. For any other type, each equation
+requiring a basis lift to have character value $1$ is a surjective
+affine congruence modulo $p^{j-1}$. The probability that all $m-1$
+equations hold is
+\[
+ p^{-(j-1)(m-1)}\le p^{-(m-1)}.
+\]
+The union of the excluded lift sets therefore has probability less
+than one. A good lift generates
+$H\cong(C_{p^{m-1}})^{m-1}$ and satisfies $V^H=0$.
+Independent reductions ensure that the lifted vectors extend to a basis
+over $\mathbf Z/p^{m-1}$. An annihilator in $\Zp[H]$ works in
+$\Zp[G_0]$, and pushing it to the original quotient preserves
+augmentation.
+\end{proof}
+
+\section{The two lower thresholds}
+
+\begin{proposition}\label{prop:lower}
+The assertions $\Aassert2$ and $\Aassert3$ hold for every prime.
+\end{proposition}
+\begin{proof}
+For $\Aassert2$, an order-$p^2$ type leaves a zero complement; use
+$\Phi_{p^2}(g)$. Otherwise there are at most $p$ order-$p$ types.
+Choose $g$ outside their kernels and use $\Phi_p(g)$.
+
+For $\Aassert3$, Lemma~\ref{lem:reduce} leaves
+$G=(C_{p^2})^2$. Let $a,b$ count the distinct types of orders $p,p^2$.
+Then
+\begin{equation}\label{eq:A3budget}
+ a\le p+1,\qquad a+pb\le p^2+p.
+\end{equation}
+If $a=0$, use $N_{pG}$, of augmentation $p^2$. If $b=0$, use
+$\Phi_p(x)\Phi_p(y)$ for a basis $x,y$. The case $b=p+1$ forces
+$a=0$ and is already covered.
+
+Suppose $1\le b\le p-1$. Choose $x$ primitive on every order-$p^2$
+type and complete to a basis $x,y$. Normalize the character
+representatives so that
+\[
+ \chi_i(x)=\zeta=\zeta_{p^2},\qquad \chi_i(y)=\alpha_i.
+\]
+The $\alpha_i$ are distinct. Put $O=\Zp[\zeta]$, $\pi=\zeta-1$ and
+$P(T)=\prod_i(T-(\alpha_i-1))$. Monic division is integral. Moreover,
+\[
+ P(T)\equiv T^b\pmod\pi,\qquad
+ \Phi_p(1+T)\equiv T^{p-1}\pmod\pi.
+\]
+Since $b\le p-1$, the remainder of $\Phi_p(1+T)$ modulo $P(T)$ is in
+$\pi O[T]$. Its negative divided by $\pi$ therefore gives an integral
+polynomial $A_0(Y)$ with
+$A_0(\alpha_i)=-\Phi_p(\alpha_i)/\pi$.
+Lift its coefficients using $O=\Zp[X]/(\Phi_{p^2}(X))$. Then
+\begin{equation}\label{eq:A3interpolation}
+ f=\Phi_p(x)\Phi_p(y)+(x^p-1)A(x,y)
+\end{equation}
+has augmentation $p^2$. At each normalized high character its terms
+cancel, because $\Phi_p(\zeta)=(\zeta^p-1)/\pi$. At a low character
+the correction vanishes and at least one of the two original factors
+vanishes. Galois conjugation covers the full rational types.
+
+It remains that $b=p$ and $a\le p$. Choose a nonzero reduced vector
+$v$ outside all low kernels. A high type whose reduction vanishes at
+$v$ forbids one affine line among the lifts of $v$, namely the line
+where its value is $1$. Unless these lines cover, choose a lift $g$
+nontrivial on every occurring type and use $\Nm_{p^2}(g)$.
+
+Coverage requires all $p$ high types to have one reduced kernel $L$,
+with $v\in L$. If another allowed reduced vector lies outside $L$, it
+works. Otherwise all allowed nonzero vectors lie in $L$. The low
+kernels must then be precisely the $p$ projective lines other than
+$L$. Choose $y$ reducing to $L\setminus\{0\}$ and $x$ reducing outside
+$L$. The element $\Phi_{p^2}(x)\Phi_p(y)$ kills all high types and all
+present low types, and has augmentation $p^2$.
+\end{proof}
+
+\section{Factored interpolation and exponent at most p squared}
+
+All evaluation algebras below are unital. Given $d$ distinct tuples
+in $O^s$, let $B\subseteq O^d$ be the $O$-algebra generated by their
+coordinate-evaluation vectors. Then $B$ is finite free of rank $d$
+over the DVR $O$. Indeed,
+$B\subseteq O^d$ is finite and torsion-free, and the nodes can be
+separated by polynomials over $\operatorname{Frac}(O)$, so its generic
+algebra is the full product. This observation does not require distinct
+reductions of the nodes.
+
+\begin{lemma}[Factored interpolation]\label{lem:factored}
+Let $x,y,z$ be a basis of $(C_{p^2})^3$. Suppose $b_0<p^2$ selected
+order-$p^2$ types are primitive on $x$. There is an integral annihilator
+of augmentation $p^3$ killing these types, every nontrivial order-$p$
+type, and every additional type taking a nontrivial order-$p$ value
+on $x$.
+\end{lemma}
+\begin{proof}
+For $b_0=0$, use $\Phi_p(x)\Phi_p(y)\Phi_p(z)$. Otherwise normalize
+the selected $x$-values to $\zeta_{p^2}$. Let $B\subseteq O^{b_0}$
+be their joint evaluation algebra, where
+$O=\Zp[\zeta_{p^2}]$ and $\pi=\zeta_{p^2}-1$.
+The quotient
+\[
+ D=B/(\pi,y^p-1,z^p-1)
+\]
+has $\Fp$-dimension at most $b_0<p^2$ and is a quotient of
+\[
+ A=\Fp[S,T]/(S^p,T^p),\qquad S\mapsto y-1,\quad T\mapsto z-1.
+\]
+Every nonzero ideal of $A$ contains its one-dimensional socle,
+generated by $S^{p-1}T^{p-1}$. To see this, apply the last nonzero
+power of the maximal ideal to the given ideal. The resulting nonzero
+subspace is in the socle. Since $\dim A=p^2$, the kernel of $A\to D$
+is nonzero. Hence $\Phi_p(y)\Phi_p(z)=0$ in $D$.
+
+Lift this identity in $B$ and then lift its coefficients to the group
+ring. The element
+\begin{equation}\label{eq:factored}
+ \Phi_p(x)\bigl[\Phi_p(y)\Phi_p(z)
+ -(x-1)A_0-(y^p-1)A_1-(z^p-1)A_2\bigr]
+\end{equation}
+has augmentation $p^3$. Its bracket kills the selected types, and its
+outer factor kills the additional types specified in the statement.
+At a low type, either $x\ne1$ and the outer factor is zero, or $x=1$,
+all correction terms vanish, and at least one of $y,z$ is nontrivial.
+\end{proof}
+
+\begin{proposition}\label{prop:exp2}
+The assertion $\Aassert4$ holds for every finite abelian group of
+exponent at most $p^2$.
+\end{proposition}
+\begin{proof}
+First take $G=(C_{p^2})^3$, with $a,b$ distinct low and high types.
+The budget is
+\begin{equation}\label{eq:exp2budget}
+ a+pb\le p^3+p^2+p.
+\end{equation}
+For a uniformly chosen nonzero reduced vector $x_0$, the mean number
+$c$ of high kernels through it is
+\begin{equation}\label{eq:mean}
+ b\frac{p^2-1}{p^3-1}=b\frac{p+1}{p^2+p+1}.
+\end{equation}
+If $b<p^2$, choose $c\le p-1$. Lift $x_0$ to avoid the $c$ affine
+hyperplanes on which one of these types becomes trivial. These $c$
+types now take nontrivial order-$p$ values on $x$; the others take
+primitive order-$p^2$ values. Complete $x$ to a basis and apply
+Lemma~\ref{lem:factored}.
+
+If $b\ge p^2$, write $b=p^2+j$. For $a=0$ use $N_{pG}$, of
+augmentation $p^3$. Otherwise \eqref{eq:exp2budget} gives $j\le p$,
+and \eqref{eq:mean} supplies $c\le p$.
+If $c\le j$, the low types together with the $c$ exceptional high
+types have multiplicity-free dimension at most
+\[
+ (p-1)(a+pc)\le(p-1)(p^2+p)=p^3-p<p^3-1.
+\]
+Apply $\Aassert3$ to that support and multiply by $\Phi_{p^2}(x)$,
+which kills the remaining high types.
+
+If $c>j$ and $c\le p-1$, lift avoidance and
+Lemma~\ref{lem:factored} apply, since $b-c<p^2$.
+If $c=p>j$ and the forbidden affine hyperplanes do not cover, the same
+argument works. In the sole remaining situation they cover, hence are
+parallel. The $p$ exceptional types therefore have a common reduced
+functional $\alpha$, up to scalar. Condition instead on
+$\alpha(x_0)\ne0$. Those $p$ types cease to be exceptional. Every other
+nonproportional functional has conditional vanishing probability
+$1/p$, and a proportional one has probability zero. The new mean is
+at most
+\[
+ \frac{b-p}{p}=p-1+\frac jp<p.
+\]
+Choose a new exceptional count at most $p-1$ and use one of the
+preceding cases. When $j=p$, the first case $c\le j$ already applies.
+
+For $(C_{p^2})^r$, pad to $r\ge3$. There are fewer than
+$1+p+p^2+p^3$ low types, so Lemma~\ref{lem:avoid} gives a three-plane
+avoiding their trivial restrictions. There are at most
+$p^2+p+1<p^3$ high types. Each obstructs at most $p^{-3}$ of the
+independent triple lifts. Thus an invariant-free restriction to
+$(C_{p^2})^3$ exists. Inflate and push down to handle every group of
+exponent at most $p^2$.
+\end{proof}
+
+\section{A mixed-characteristic norm lemma}
+
+For a finite $\Zp$-module $D$, $\len D=\log_p|D|$.
+
+\begin{lemma}[A multiplication-rank estimate]\label{lem:rankmodp}
+Put
+$A=\Fp[T_1,\ldots,T_r]/(T_1^p,\ldots,T_r^p)$, with $r\ge1$ and
+maximal ideal $\mathfrak m$. If multiplication by $f\in A$ has rank
+less than $p^{r-1}$, then $f\in\mathfrak m^p$.
+\end{lemma}
+\begin{proof}
+Suppose the first nonzero homogeneous component of $f$ has degree
+$d\le p-1$, and choose a leading monomial $T_1^{a_1}\cdots T_r^{a_r}$
+in that component. Multiplication by monomials $T^b$ with
+$0\le b_i\le p-1-a_i$ produces distinct surviving leading monomials.
+The augmentation filtration and a monomial order within each degree
+therefore give
+\[
+ \rk(m_f)\ge\prod_i(p-a_i)\ge p^{r-1}(p-d)\ge p^{r-1}.
+\]
+For the middle inequality, repeatedly use
+$(p-a)(p-b)\ge p(p-a-b)$ when $a+b\le p-1$.
+This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}[Norm vanishing]\label{lem:norm}
+Let $P=(C_p)^r$, $r\ge1$, and let $D$ be a finite module over
+$R=(\mathbf Z/p^2)[P]$. If
+\begin{equation}\label{eq:normconditions}
+ \len D<p^r,\qquad \dim_{\Fp}(pD)<p^{r-1},
+\end{equation}
+then $N_PD=0$.
+\end{lemma}
+\begin{proof}
+Write $n=p^r$. First let $F\in\Zp[P]$ satisfy
+$v_p(\eps(F))=1$ and
+$\rk_{\Fp}(m_{\overline F})<p^{r-1}$.
+The monomials $T_1^{a_1}\cdots T_r^{a_r}$, $0\le a_i<p$, with
+$T_i=g_i-1$, form an integral basis. By Lemma~\ref{lem:rankmodp}, the
+coefficients of total degree below $p$ are divisible by $p$.
+At any character into $\Zp[\zeta_p]$, put $\pi=\zeta_p-1$.
+The constant term has $\pi$-valuation exactly $p-1$. Every other
+nonzero evaluated term has valuation at least $p$: this follows from
+its degree if the degree is at least $p$, and from its $p$-divisible
+coefficient otherwise. Thus $v_p(F(\chi))=1$ for every character,
+including the trivial one. Diagonalization gives
+\[
+ v_p(\det m_F)=n.
+\]
+If $a_1,\ldots,a_n$ are its Smith exponents, the image modulo $p^2$
+has length
+\begin{equation}\label{eq:Smith}
+ \sum_i\max(2-a_i,0)\ge\sum_i(2-a_i)=n.
+\end{equation}
+No upper bound on an individual $a_i$ is required.
+
+Suppose now $N_Pd\ne0$ in $D$, and replace $D$ by $Rd$. This preserves
+\eqref{eq:normconditions}. In $A=\Fp[P]$, every nonzero ideal contains
+its socle, which is spanned by $N_P$. Consequently an $A$-module on
+which the norm is nonzero contains an injected copy of $A$: use a
+vector of nonzero norm and note that the kernel of $A\to Av$ must
+vanish. Since $\dim(pD)<n$, the norm kills $pD$. Hence $N_Pd$ has
+order $p$.
+
+Choose an additive functional
+$\lambda:D\to\mathbf Z/p^2$ with $\lambda(N_Pd)=p$.
+Such functionals separate order-$p$ elements, by the additive invariant
+factor decomposition. Give
+$D^\vee=\operatorname{Hom}_{\mathbf Z/p^2}(D,\mathbf Z/p^2)$ the
+contragredient action. The map
+\[
+ \iota:D^\vee\longrightarrow R,\qquad
+ \lambda\longmapsto\sum_{g\in P}\lambda(gd)g
+\]
+is injective because $d$ generates $D$. It is equivariant, since
+\[
+ \iota(h\lambda)=\sum_g\lambda(h^{-1}gd)g
+                 =h\sum_t\lambda(td)t.
+\]
+For $f=\iota(\lambda)$ we have $\eps(f)=p$ and
+$Rf\subseteq\iota(D^\vee)$. Under $pR\cong\Fp[P]$,
+\[
+ \rk_{\Fp}(m_{\bar f})=\dim_{\Fp}(pRf)
+ \le\dim_{\Fp}(pD^\vee)=\dim_{\Fp}(pD)<p^{r-1}.
+\]
+The last equality and $\len D^\vee=\len D$ follow from the same
+additive invariant factors. Lift $f$ to $F\in\Zp[P]$; its augmentation
+has valuation one. Equation~\eqref{eq:Smith} now gives
+\[
+ p^r\le\len(Rf)\le\len(D^\vee)=\len D<p^r,
+\]
+a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:normboundary}
+The small $pD$ condition cannot be dropped. For $r=2$ take
+$D=(\mathbf Z/p^2)[C_p]$, with the second factor acting trivially.
+Then $\len D=2p<p^2$ for $p\ge3$, but the norm is $pN_{C_p}\ne0$.
+Here $\dim(pD)=p$, exactly the excluded boundary.
+\end{remark}
+
+\section{Simultaneous correction at fewer than p high types}
+
+\begin{lemma}[Integral power estimate]\label{lem:polarization}
+Let $O$ be a DVR of residue characteristic $p$, with uniformizer $\pi$.
+Let $B\subseteq O^c$ be a unital $O$-algebra of full rank, where
+$1\le c<p$. If an ideal $I\subseteq B$ has all its coordinates in
+$\pi O$, then
+\begin{equation}\label{eq:power}
+ I^d\subseteq\sum_{i=0}^{c-1}\pi^{d-i}I^i
+       \subseteq\pi^{d-c+1}B\qquad(d\ge c-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a\in I$, the $j$th characteristic coefficient of multiplication
+by $a$ lies in $\pi^jO$, since its eigenvalues are the coordinates of
+$a$. Cayley--Hamilton gives
+$a^c\in\sum_{j=1}^c\pi^jI^{c-j}$.
+Polarization gives the same inclusion for $I^c$: explicitly,
+\[
+ c!a_1\cdots a_c=
+ \sum_{S\subseteq\{1,\ldots,c\}}(-1)^{c-|S|}
+                  \left(\sum_{i\in S}a_i\right)^c,
+\]
+and $c!$ is a unit. Starting with $d=c-1$, multiply the first
+inclusion of \eqref{eq:power} by $I$ and use the resulting expression
+for $I^c$ to obtain its induction step. The second inclusion follows
+because $i\le c-1$.
+\end{proof}
+
+\begin{lemma}[High-type correction]\label{lem:correction}
+In $G=(C_{p^3})^3$, select $c$ distinct order-$p^3$ types, where
+$1\le c<p$. For any $u,v\in G$, either element
+\begin{equation}\label{eq:normforms}
+ f_0=\Nm_{p^2}(v)\Nm_p(u)\quad\text{or}\quad
+ f_0=\Nm_{p^2}(v)\Nm_p(u^p)
+\end{equation}
+can be corrected to kill all selected types, without changing its
+augmentation or any of its zeros at types of order at most $p^2$.
+\end{lemma}
+\begin{proof}
+Choose a basis $x,y,z$ with $x$ primitive on all selected types and
+normalize their $x$-values to $\zeta=\zeta_{p^3}$. Let
+$O=\Zp[\zeta]$, $\pi=\zeta-1$, and let $B\subseteq O^c$ be the
+joint evaluation algebra. This is a full-rank $O$-algebra; $O$ is
+already generated by the common $x$-value. Put $I=(u-1,v-1)B$.
+Every coordinate of $I$ is in $\pi O$.
+
+Modulo $p$, the polynomials
+$\Nm_{p^2}(1+T)$, $\Nm_p(1+U)$ and
+$\Nm_p((1+U)^p)$ are respectively
+$T^{p^2-1}$, $U^{p-1}$ and $U^{p^2-p}$. Thus the two expressions
+in \eqref{eq:normforms} belong respectively to $I^d+pB$, with
+\[
+ d=p^2+p-2\quad\text{or}\quad d=2p^2-p-1.
+\]
+Since $c\le p-1$, both satisfy $d-c+1\ge p^2$. Also
+$v_\pi(p)=p^2(p-1)\ge p^2$. Lemma~\ref{lem:polarization} yields
+\[
+ f_0\in\pi^{p^2}B=(\zeta^{p^2}-1)B.
+\]
+This is divisibility in $B$ itself, not merely in the ambient product.
+Lift the quotient through the surjection $\Zp[G]\to B$ to an element
+$A$. Then
+\begin{equation}\label{eq:highcorrection}
+ f=f_0-(x^{p^2}-1)A
+\end{equation}
+has the required properties.
+\end{proof}
+
+\section{Completion of the annihilator theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:lower} and Lemma~\ref{lem:reduce} remove a
+possible order-$p^4$ type and reduce to $G=(C_{p^3})^3$.
+Discard multiplicities, and let $a,b,c$ count the types of orders
+$p,p^2,p^3$. Put $P=p^2+p+1$. Then
+\begin{equation}\label{eq:mainbudget}
+ a+pb+p^2c\le p^3+p^2+p=pP,\qquad c\le p+1.
+\end{equation}
+For $c=0$, apply Proposition~\ref{prop:exp2}.
+For $c=p$, the lower support has dimension at most $p^3-p<p^3-1$.
+One element is primitive on all $p$ high types; multiply the
+$\Aassert3$ annihilator of the lower support by its $\Phi_{p^3}$
+factor. For $c=p+1$, the lower support has dimension at most
+$p^2-p<p^2-1$. Two reduced vectors can jointly be primitive on every
+high type: the excluded proportion for a random pair is at most
+$(p+1)/p^2<1$. Two $\Phi_{p^3}$ factors and an $\Aassert2$
+annihilator suffice. We are left with
+\begin{equation}\label{eq:remaining}
+ 1\le c\le p-1.
+\end{equation}
+
+\medskip\noindent\textbf{A missing low type.}
+Suppose $a<P$, and write $t=P-a\ge1$. If every missing low direction
+had at least $p^2$ middle types whose primitive reductions were
+proportional to it, then $b\ge p^2t$. Equation~\eqref{eq:mainbudget}
+would give the contradiction
+\[
+ a+pb+p^2c\ge P+(p^3-1)t+p^2c>p^3+p^2+p.
+\]
+Choose a missing direction $\alpha$ with fewer than $p^2$ such middle
+types. Every present low type restricts nontrivially to
+$U=\ker\alpha$. In $G/p^2G\cong(C_{p^2})^3$, only middle types
+above $\alpha$ can be trivial on a lift of all of $U$. Each excludes
+exactly $p^{-2}$ of the pairs of basis lifts. Hence some lift generates
+$H\cong(C_{p^2})^2$ on which the lower representation is invariant-free.
+Its dimension is less than $p^4-1=|H|-1$, so it omits a nontrivial
+rational type $\psi$ of $H$.
+
+For clarity, if an abelian group $H$ has order $p^s$, and $\psi$ has
+order $p^j$, set $K=\ker\psi$ and choose $gK$ generating $H/K$. Then
+\begin{equation}\label{eq:missingprojector}
+ N_K\Nm_{p^{j-1}}(g)
+\end{equation}
+has augmentation $p^{s-1}$ and Fourier support only at the trivial
+character and the rational orbit of $\psi$. A character nontrivial
+on $K$ kills $N_K$. For a nontrivial character of $H/K$, the geometric
+sum vanishes exactly when its order divides $p^{j-1}$, leaving precisely
+the faithful characters. This proves the support assertion.
+
+For $H=(C_{p^2})^2$, choose an adapted basis $u,v$. Formula
+\eqref{eq:missingprojector} becomes respectively
+\[
+ \Nm_{p^2}(v)\Nm_p(u)\quad(j=2),\qquad
+ \Nm_{p^2}(v)\Nm_p(u^p)\quad(j=1).
+\]
+It kills the lower representation and has augmentation $p^3$.
+Here $H$ is in the \emph{quotient} $G/p^2G$: we choose lifts of $u,v$
+and evaluate these polynomials in $G$, without asserting an embedding
+of $H$ into $G$. All lower-character values and the augmentation are
+preserved. Lemma~\ref{lem:correction} now removes all $c$ high types.
+
+\medskip\noindent\textbf{Every low type is present.}
+Suppose $a=P$. The budget becomes
+\begin{equation}\label{eq:alllowbudget}
+ b\le p(p-c)-1.
+\end{equation}
+Let $\Omega\subseteq G/pG$ be the complement of the $c$ high kernel
+planes. Its size is at least $(p-c)p^2$. A middle kernel contains at
+most $p^2$ points of $\Omega$, so the mean number of middle kernels
+through a point of $\Omega$ is at most $b/(p-c)<p$.
+Choose a point in at most $p-1$ of them, and lift it to $x$ so that
+none of those middle types becomes trivial. High types are primitive
+on $x$; good middle types have order-$p^2$ values; bad middle types
+have nontrivial order-$p$ values. Complete $x$ to a basis $x,y,z$.
+
+Let $b_0$ count the good middle types. Normalize their $x$-values to
+$\zeta_{p^2}$ and the high $x$-values to $\zeta_{p^3}$, and let
+\[
+ B\subseteq O_2^{b_0}\times O_3^c,
+ \qquad O_i=\Zp[\zeta_{p^i}],
+\]
+be the image of $\Zp[G]$ under joint evaluation. Distinct rational
+types give a full $\Zp$-lattice in this product. Multiplication by
+$x-1$ is injective, and the norm of each $\zeta_{p^i}-1$ has
+$p$-valuation one. Thus
+\begin{equation}\label{eq:Bbarlength}
+ \len\bigl(B/(x-1)B\bigr)=b_0+c
+ \le p^2-(p-1)c-1<p^2.
+\end{equation}
+
+Project $B$ onto its middle coordinates, with image $B_2$ and kernel
+$J$. Since $x-1$ is injective on $B_2$, there is an exact sequence
+\begin{equation}\label{eq:mixedexact}
+ 0\longrightarrow J/(x-1)J
+ \longrightarrow B/(x-1)B
+ \longrightarrow B_2/(x-1)B_2\longrightarrow0.
+\end{equation}
+The module $B_2$ is an $O_2$-lattice of rank $b_0$, and $J$ is an
+$O_3$-lattice of rank $c$: in each case multiplication by $x$ gives
+the indicated scalar cyclotomic action. Consequently the end terms
+of \eqref{eq:mixedexact} are killed by $p$, and the left term has
+$\Fp$-dimension $c$. Writing $\bar B=B/(x-1)B$, we obtain
+\[
+ p^2\bar B=0,\qquad \dim_{\Fp}(p\bar B)\le c<p.
+\]
+The quotient
+\[
+ D=B/(x-1,y^p-1,z^p-1)
+\]
+is therefore a module over $(\mathbf Z/p^2)[C_p^2]$ satisfying both
+hypotheses of Lemma~\ref{lem:norm}. Its norm vanishes. Applying that
+operator to $1_D$ gives $\Phi_p(y)\Phi_p(z)=0$ in $D$.
+Lift this ideal membership to $B$ and then to $\Zp[G]$.
+The factored expression \eqref{eq:factored} kills every good middle
+and high type through its bracket, every bad middle type through its
+outer factor, and all low types by the verification in
+Lemma~\ref{lem:factored}. Its augmentation is $p^3$.
+\end{proof}
+
+\begin{remark}[The binary endpoint]\label{rem:binary}
+For $p=2$, after peeling a possible order-$16$ type, the number $c$
+of distinct order-$8$ types is $0,1,2$, or $3$. Cases $0,2,3$ are
+the exponent-$4$, $c=p$, and $c=p+1$ cases. In the remaining case
+$c=1$, polarization uses only $1!$, and the two degrees in the
+correction lemma are $4$ and $5$. The correcting divisor is
+$\zeta_8^4-1=-2$, with $v_{\zeta_8-1}(2)=4$. In the all-low case
+$b\le1$, so $\len\bar B\le2<4$ and
+$\dim_{\mathbf F_2}(2\bar B)\le1<2$.
+In the norm lemma at $p=2$, the constant term has valuation one and
+every other evaluated term has valuation at least two. Thus no step
+uses $p$ odd. In particular, order $16$ forces at least $15$ nonfixed
+lattice directions.
+\end{remark}
+
+\section{Cohomology, sharpness, and Fourier support}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rank}]
+Put $M_0=\ker(N_G:M\to M)$. Over $\Qp$, $|G|^{-1}N_G$ is the
+projection onto invariants. Hence
+\[
+ M_0^G=0,\qquad \rk M_0=\rk M-\rk M^G.
+\]
+The quotient $N_GM$ is trivial and torsion-free. Its first cohomology
+is $\operatorname{Hom}(G,N_GM)=0$, so the sequence
+$0\to M_0\to M\to N_GM\to0$ gives a surjection
+$H^1(G,M_0)\to H^1(G,M)$.
+
+For an abelian $G$ and a cocycle $z$, the cocycle identity gives
+\[
+ (h-1)z(g)=(g-1)z(h).
+\]
+Thus $h$ induces the identity on $H^1(G,M_0)$, and every group-ring
+element acts through its augmentation. A rational annihilator of
+$M_0\otimes\Qp$ kills $M_0$ itself because $M_0$ is torsion-free.
+Theorem~\ref{thm:main} therefore makes $p^3$ kill $H^1(G,M)$ whenever
+the stated rank difference is less than $p^4-1$.
+
+For sharpness take $G=C_{p^4}$ and
+$I=\ker(\eps:\Zp[G]\to\Zp)$. Then $\rk I=p^4-1$ and $I^G=0$.
+The augmentation sequence and the vanishing of positive cohomology
+of the regular module give
+\[
+ H^1(G,I)\cong\Zp/\eps(\Zp[G]^G)
+             =\Zp/p^4\Zp.
+\]
+Also $\Ann_{\Zp[G]}(I)=\Zp N_G$, whose augmentation ideal is
+$p^4\Zp$, so the annihilator threshold itself is sharp.
+\end{proof}
+
+\begin{corollary}[An integral Fourier bound]\label{cor:fourier}
+Let $|G|=p^n$ and $b\in\Zp[G]$. Suppose
+\[
+ \eps(b)=p^{n-m}u,\qquad u\in\Zp^\times,
+ \qquad 1\le m\le\min(4,n).
+\]
+Then multiplication by $b$ on $\Qp[G]$ has rank at least $p^m$.
+Equivalently, at least $p^m$ characters of $G$ over
+$\overline{\Qp}$ have nonzero evaluation on $b$. The bound is sharp.
+\end{corollary}
+\begin{proof}
+Set $a=N_G-p^mu^{-1}b$ and $V=a\Qp[G]$. The trivial evaluation of
+$a$ is zero. Its other evaluations are the nontrivial evaluations
+of $b$ times $-p^mu^{-1}$. Thus $V^G=0$ and
+\[
+ \dim V=\rk(m_b)-1.
+\]
+If $\rk(m_b)<p^m$, the proved assertion
+$\Aassert m$ supplies $f$ with $af=0$ and $\eps(f)=p^{m-1}$.
+Taking the coefficient of the identity in $af=0$ gives
+\[
+ \eps(f)=p^mu^{-1}[bf]_1\in p^m\Zp,
+\]
+a contradiction. If $H\le G$ has order $p^{n-m}$, then $b=N_H$
+attains equality: its multiplication rank is $[G:H]=p^m$.
+\end{proof}
+
+\begin{remark}\label{rem:restriction}
+The order of a class can drop on every subgroup of the target order.
+For example, let $G=C_{p^5}$ and inflate the augmentation lattice of
+$G/C_p\cong C_{p^4}$. Its $H^1(G,-)$ is $\Zp/p^4$ by
+inflation--restriction, since a finite trivial kernel has no
+homomorphisms to a torsion-free lattice. The subgroup of order $p^4$
+maps to a subgroup of order $p^3$ in $C_{p^4}$. Restriction of the
+augmentation sequence shows that its first cohomology is
+$\Zp/p^3$. Thus reducing the group order before using a
+maximal-exponent theorem requires additional justification.
+\end{remark}
+
+\begin{proposition}[Three cyclotomic factors do not suffice]\label{prop:nonproduct}
+For every $p\ge5$, some invariant-free representations of dimension
+less than $p^4-1$ have no annihilator that is a product of three
+factors $\Phi_{p^j}(g)$.
+\end{proposition}
+\begin{proof}
+On $(C_{p^2})^3$, include all $p^2+p+1$ low types and choose one
+order-$p^2$ lift above each of any $3p+1$ distinct projective reduced
+directions. The dimension is
+\[
+ d=(p-1)(4p^2+2p+1)<p^4-1,
+\]
+since the difference after division by $p-1$ is
+$p(p^2-3p-1)>0$.
+To kill all low types with three factors, all three must have $j=1$
+and their reduced group elements must be linearly independent.
+Otherwise some nonzero low functional vanishes on all group elements
+that could kill a low type. A high type can then be killed only if
+its primitive reduction vanishes on at least one of these three
+vectors. The resulting three nonconcurrent lines in
+$\mathbf P^2(\Fp)$ contain exactly $3p$ projective points. They
+cannot contain the selected $3p+1$ directions. At least one high type
+survives the product.
+\end{proof}
+
+This explains why genuinely integral combinations, rather than just
+a covering by three cyclotomic factors, enter the proof.
+
+\section{A rank-growth consequence and the exact scope}
+
+\begin{corollary}\label{cor:arithmetic}
+Let $F/k$ be a finite abelian $p$-extension of number fields and $A/k$
+an abelian variety. Suppose $A(F)[p^\infty]$ is killed by $p^b$, with
+$b\ge0$. If a class in $H^1(k,A)$ of order $p^{b+4}$ becomes trivial
+over $F$, then
+\[
+ \rk A(F)-\rk A(k)\ge p^4-1.
+\]
+In particular, when $A(F)[p]=0$, order $p^4$ suffices.
+\end{corollary}
+\begin{proof}
+For $G=\operatorname{Gal}(F/k)$, inflation--restriction identifies
+the restriction kernel with $H^1(G,A(F))$. Mordell--Weil finite
+generation and termwise flat base change of the finite-group cochain
+complex give
+\[
+ H^1(G,A(F))\cong H^1(G,A(F)\otimes\Zp),
+\]
+since the group on the left is finite and $p$-primary.
+Let $T=A(F)[p^\infty]$ and
+$L=(A(F)/A(F)_{\mathrm{tors}})\otimes\Zp$.
+The exact sequence with torsion submodule $T$ shows that the kernel
+of the map to $H^1(G,L)$ is killed by $p^b$. Our class therefore
+maps to a class of order at least $p^4$. Corollary~\ref{cor:rank}
+applies. Rational invariants are exact for a finite group, so
+$\rk L^G=\rk A(k)$ and $\rk L=\rk A(F)$.
+\end{proof}
+
+The free-lattice hypothesis is essential: a trivial torsion module
+$\mathbf Z/p^4$ for $C_{p^4}$ already has an order-$p^4$ class in
+$H^1$ and has lattice rank zero. Abelianity is used in the character
+decomposition and in the group-ring action on first cohomology; no
+extension to nonabelian groups is asserted. No geometric realization
+of the sharp augmentation lattice is claimed. The arithmetic corollary
+supplies no upper bound on ranks in splitting fields, and no analytic
+vanishing or nonvanishing conclusion.
+
+\section*{Disclosure}
+This manuscript was reconstructed from a private mathematical research
+record and its later corrections with assistance from OpenAI ChatGPT.
+AI assistance was used in proof reconstruction, adversarial checking,
+literature comparison, and preparation of the text. The proofs are
+included in full. These checks are not external peer review or formal
+verification. A separate private source note records the original
+item locators, the corrections retained here, and the limits of the
+literature check.
+
+\begin{thebibliography}{9}
+\bibitem{Adem}
+A. Adem, \emph{Cohomological exponents of $\mathbf ZG$-lattices},
+J. Pure Appl. Algebra \textbf{58} (1989), 1--5.
+\href{https://doi.org/10.1016/0022-4049(89)90048-0}{doi:10.1016/0022-4049(89)90048-0}.
+Author's text: \url{https://personal.math.ubc.ca/~adem/ZG-lattices.pdf}.
+
+\bibitem{BWZ}
+M. Borello, W. Willems and G. Zini,
+\emph{On ideals in group algebras: An uncertainty principle and the
+Schur product}, Forum Math. \textbf{34} (2022), no.~5, 1345--1354.
+\href{https://doi.org/10.1515/forum-2022-0064}{doi:10.1515/forum-2022-0064}.
+Author's text: \url{https://web.math.ovgu.de/willems/papers/uncertainty.pdf}.
+
+\bibitem{DP}
+Yu. A. Drozd and A. I. Plakosh,
+\emph{Cohomologies of finite abelian groups},
+Algebra Discrete Math. \textbf{24} (2017), no.~1, 144--157.
+\url{https://imath.kyiv.ua/~drozd/Plakosh-homology.pdf}.
+
+\bibitem{Symonds}
+P. Symonds, \emph{The reduction of an $RG$-lattice modulo $p^n$},
+Canad. J. Math. \textbf{42} (1990), no.~2, 342--364.
+\href{https://doi.org/10.4153/CJM-1990-019-0}{doi:10.4153/CJM-1990-019-0}.
+\end{thebibliography}
+\end{document}
