@@ -15,6 +15,12 @@
 \author{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad
 \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
 \date{Working paper for specialist review}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\tors}{\mathrm{tors}}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdftitle={Finite coefficient lifts and integral jets of cyclotomic Gauss rows}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,6 +33,7 @@ bound cannot replace a length bound, and an example in which a perfect
 source pairing of fixed discriminant coexists with arbitrarily long
 central relation loss. We compute every first-order relation on a cyclotomic Gauss row at level $p$ and prove that a compatible row admits unit-speed jets at every fixed precision at sufficiently deep levels. Joining two such rows can kill every speed. For a finite family of nearby twisted Kloosterman rows we compute sharp simultaneous integral normalization ideals, including attainment. The arithmetic application requires an actual
 finite lift of the original coefficient module and its class.
+The final section identifies the coefficient-ring torsion of an original relation quotient with the kernel of a map between reflexive-hull defects.
 \end{abstract}
 
 \section{A precision bound}
@@ -1129,4 +1136,220 @@ precision theorem and its equality example are in the November 17
 finite-precision checkpoint. Their intended application to a unitary
 Hecke algebra still requires the arithmetic finite character, the full
 matched coefficient class and the critical local conditions.
+\section{The original image and its codimension-two defect}\label{sec:codim-two}
+
+Let $\OO$ be a complete discrete valuation ring with uniformizer
+$\varpi$, residue field $k$, and fraction field of characteristic
+zero.  Put
+\[
+ S=\OO[[Y]],\qquad \mathfrak m=(\varpi,Y).
+\]
+Thus $S$ is a two-dimensional regular local domain.  For a finite
+$S$-module $T$ write
+\[
+ T^*=\operatorname{Hom}_S(T,S),\qquad T^{**}=(T^*)^*.
+\]
+A finite torsion-free $S$-module injects into its reflexive hull.
+Reflexive modules over $S$ are finite free, and the quotient
+$T^{**}/T$ has finite $S$-length; see
+\href{https://stacks.math.columbia.edu/tag/0B3N}{Stacks Project, Lemma 31.13.15}.  The following result gives a
+specific use of these standard facts for an \emph{unsaturated original
+image}.
+
+\begin{theorem}[Exact codimension-two torsion formula]
+\label{thm:codimension}
+Let $L\hookrightarrow C$ be an inclusion of finite torsion-free
+$S$-modules having the same $S$-rank.  Assume that
+\[
+ M=C/L
+\]
+is finitely generated as an $\OO$-module.  Regard $L^{**}$ as a submodule of
+$C^{**}$ inside their common fraction-space.  Set
+\[
+ D_L=L^{**}/L,\qquad D_C=C^{**}/C,\qquad
+ N=C^{**}/L^{**}.
+\]
+Then $D_L,D_C$ have finite $S$-length, $N$ is finite free over
+$\OO$, and there is an exact sequence
+\[
+ 0\longrightarrow M[\OO\text{-tors}]
+ \longrightarrow D_L\longrightarrow D_C
+ \longrightarrow N/\operatorname{im}(M\to N)
+ \longrightarrow0.
+\]
+In particular,
+\begin{equation}\label{eq:torsion}
+ \boxed{
+ M[\OO\text{-tors}]
+ = (C\cap L^{**})/L
+ \simeq \ker(D_L\longrightarrow D_C).}
+\end{equation}
+The $\OO$-length of the torsion is therefore the length of this
+kernel.  No replacement of the actual image $L$ by a saturation
+is made.
+\end{theorem}
+
+\begin{proof}
+Over the fraction field of $S$, the inclusion $L\subset C$ becomes
+an isomorphism.  Since $S$ is normal, the reflexive hull of a finite
+torsion-free module is its intersection of localizations at
+height-one primes.  Accordingly $L^{**}\subset C^{**}$.
+Every height-one localization of $L$ or $C$ is free over a discrete
+valuation ring.  Thus the defects $D_L,D_C$ are supported at the
+closed point $\mathfrak m$, and so have finite $S$-length.
+
+The two rows of natural inclusions and quotients,
+\[
+\begin{array}{ccccccccc}
+0&\to&L&\to&C&\to&M&\to&0\\
+ &&\downarrow&&\downarrow&&\downarrow\\
+0&\to&L^{**}&\to&C^{**}&\to&N&\to&0,
+\end{array}
+\]
+give, by the snake lemma,
+\begin{equation}\label{eq:snake}
+0\to\ker(M\to N)\to D_L\to D_C
+\to\operatorname{coker}(M\to N)\to0.
+\end{equation}
+In particular $N$ is finite over $\OO$: its image from $M$ is
+finite over $\OO$ and its cokernel is a subquotient of $D_C$.
+
+Write $r=\operatorname{rank}_S C$.  Reflexivity over the
+regular local ring $S$ gives $L^{**}\simeq S^r$ and
+$C^{**}\simeq S^r$.  Hence $N$ has a square presentation
+\[
+0\longrightarrow S^r\xrightarrow{A}S^r
+\longrightarrow N\longrightarrow0,
+\]
+where $A$ is injective because $L^{**}\subset C^{**}$.
+Tensor with $k=\OO/(\varpi)$.  Right exactness yields
+\[
+\operatorname{coker}(\overline A)
+\simeq N/\varpi N,
+\qquad \overline A:k[[Y]]^r\to k[[Y]]^r.
+\]
+The right side has finite $k$-dimension, as $N$ is finite over
+$\OO$.  If $\det\overline A=0$, the cokernel over the DVR
+$k[[Y]]$ has positive rank and cannot have finite $k$-dimension.
+Thus $\overline A$ is injective.  The displayed free $S$-presentation
+then shows
+\[
+\operatorname{Tor}^{\OO}_1(N,k)=0.
+\]
+Equivalently $N[\varpi]=0$.  Since $N$ is a finite $\OO$-module,
+$N$ is $\OO$-free.
+
+The kernel in \eqref{eq:snake} is a finite-length $S$-module, so
+is $\OO$-torsion.  Conversely, every $\OO$-torsion element of $M$
+vanishes in the $\OO$-torsion-free module $N$.  Therefore
+$\ker(M\to N)=M[\OO\text{-tors}]$.  Inside $C^{**}$ this kernel
+consists of those $c\in C$ that also lie in $L^{**}$, modulo $L$.
+The formula \eqref{eq:torsion} and the exact sequence follow.
+\end{proof}
+
+\begin{corollary}[A criterion on the original relation image]
+\label{cor:criterion}
+Under Theorem~\ref{thm:codimension}, $M$ is $\OO$-free if and
+only if the natural map $D_L\to D_C$ is injective.  If $C$ is
+$S$-free, this is equivalent to $L$ being reflexive.  In
+particular, reflexivity of both $C$ and $L$ suffices.
+\end{corollary}
+\begin{proof}
+An $\OO$-finite module is free if and only if it is
+$\OO$-torsion-free.  Apply \eqref{eq:torsion}.  If $C$ is
+$S$-free then $D_C=0$, so the map is injective exactly when
+$D_L=0$, equivalently $L=L^{**}$.
+\end{proof}
+
+\subsection{A sharp model and its finite-level meaning}
+
+\begin{example}[All the torsion is invisible in codimension one]
+\label{ex:model}
+Fix $a,b\ge1$, set $\rho=\varpi^a$ and $f=Y-\rho$, and write
+$e_0,e_1$ for the standard basis of $S^2$.  Take the \emph{actual}
+submodule
+\[
+ C=S e_0\oplus S e_1,
+ \qquad
+ L=fS e_0\oplus(f,\varpi^b)S e_1.
+\]
+Then
+\[
+ M=C/L\simeq \OO\oplus\OO/\varpi^b,
+ \qquad Y\text{ acts as }\rho.
+\]
+Because $(f,\varpi^b)$ is an ideal supported in codimension two,
+its reflexive hull is $S$.  Therefore
+\[
+ L^{**}=fS e_0\oplus S e_1,
+ \qquad C^{**}=C,
+\]
+\[
+ D_L\simeq\OO/\varpi^b,
+ \qquad D_C=0,
+ \qquad N\simeq\OO.
+\]
+Theorem~\ref{thm:codimension} detects precisely the torsion
+summand $\OO/\varpi^b$.  The height-one quotient $N$ retains the
+entire graph divisor but sees none of that torsion.  Moreover
+$\Fitt^0_S(C)=0$ because $C$ is free of positive rank: this
+ambient Fitting identity alone does not remove the defect.
+
+If $b\le a$, then $Y$ kills the torsion summand, and
+\[
+ \operatorname{im}\bigl(M[Y]\longrightarrow M/YM\bigr)
+ \simeq\OO/\varpi^b.
+\]
+This is exactly the kind of finite image that can enter a tame
+coordinate comparison despite the presence of a free graph summand.
+\end{example}
+
+\subsection{Relation to the precision bound}
+
+Theorem~\ref{thm:precision} starts with an
+\emph{original} central multiplication image $J$ and its quotient
+$M=C/J$ over a finite coefficient ring.  Its exact estimate
+\[
+ L\le \kappa+b+\sum_v a_v
+\]
+requires a zeroth Fitting condition on the original coefficient
+module, one adjacent module shorter than the critical precision,
+and controlled original tame coordinates.  Theorem~\ref{thm:codimension}
+is an independent way to identify an $\OO$-torsion obstruction when an
+\emph{actual} continuous graph base change of the original module
+produces a quotient finite over $\OO$.
+
+In a GU/Galois-matrix-algebra application, one must first construct a
+scalar character of the \emph{original} Hecke algebra and retain the
+actual specialized corner $C$ and the image $L$ of the original
+adjacent multiplication.  One must then verify that these modules
+are $S$-torsion-free of equal rank and that $C/L$ is finite over
+$\OO$.  Only under these additional hypotheses does
+\eqref{eq:torsion} apply.  An arbitrary choice of a faithful trace
+quotient, a reflexive replacement of the product image, or a lattice
+selected after specialization does not give the required original
+quotient.
+
+The corrected GL2/Beilinson--Flach computation at conductor $389$
+\href{https://github.com/cosmosgeek0/BSD/blob/main/ordinary-period-degeneracy.tex}{(ordinary degeneracy maps and periods)} constructs an integral lift for a
+\emph{particular} Tate source class.  Neither that lift nor its
+normalized period identifies the original GU central quotient or
+proves the injectivity of $D_L\to D_C$.  In particular, the present
+lemma establishes no new scalar GU character, no unconditional
+coefficient lift and no BSD rank equality.  The fully specified
+original source-to-GU comparison remains an independent arithmetic
+problem.
+
+\begin{remark}[Scope of the formula]
+The reflexive-hull input is standard two-dimensional commutative
+algebra \href{https://stacks.math.columbia.edu/tag/0B3N}{(Stacks Project, Tag 0B3N)}; the proof above is included to make
+the exact original-image obstruction inspectable and to preserve
+a complete conditional application.  It should not be presented
+as a new general theorem about reflexive modules or a theorem about
+all elliptic curves.  Earlier research-note versions of this
+calculation did not themselves provide an original GU character.
+\end{remark}
+
+\paragraph{AI assistance.}
+ChatGPT and Codex were used for reconstruction from the research record, drafting and internal proof checks. The verification of the hypotheses for the proposed arithmetic application remains open.
 \end{document}
