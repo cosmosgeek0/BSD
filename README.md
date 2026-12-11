@@ -102,3 +102,5 @@ The [original theta data and source code](original-theta-data.zip) now supply th
 ## Signs of two modular Fourier series
 
 [Original November 20 sign verifier](bsd_mellin_sign_verifier.py) · [Inputs, output and mathematical scope](mellin-signs.md). Using exact rational error bounds, the standalone program certifies the five sampled signs +, −, + for the first curve and −, + for the second. These give lower bounds on the number of sign changes along the specified part of the imaginary axis. The curves’ ranks are separate inputs. The recovered source supersedes the earlier missing-file entry in the conductor-389 supplement.
+
+[Prime-twist arithmetic checks](prime-twist-arithmetic.zip). The coefficient generator and two checkers reproduce the norm and residue tables for the curve of conductor 351124, the quartic unit computations, and the finite central-value sum for the twist by −31. The guide distinguishes exact arithmetic from decimal period and tail checks.
