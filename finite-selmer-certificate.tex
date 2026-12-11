@@ -371,10 +371,19 @@ by two. Multiplication by $p+g$ preserves the $X$-order and multiplies
 its leading coefficient by $p$. Thus a numerical witness must identify
 the actual integral normalization. The project records report a
 first coefficient $54\bmod109$ and a second coefficient $60\bmod389$.
-The recovered data do not provide the two original auxiliary-level
-graphs, primitive eigenvectors and labeled CM tables together.
-Accordingly neither number is used here to assert a vanishing
-Tate--Shafarevich group for a specific curve.
+On 11 December 2026 the original auxiliary-level graphs, eigenvectors
+and labeled CM tables for both examples were recovered from the project
+working directory. The accompanying \href{https://github.com/cosmosgeek0/BSD/blob/main/original-theta-data.zip}{data and replay program}
+check the stored $T_2$ and $T_3$ eigenvector equations and sum all labeled
+orbit entries. In the original normalization the first four binomial
+moments are $(0,54,78,81)$ modulo 109 and $(0,0,60,300)$ modulo 389.
+The replay begins with the archived matrices and labels.
+Graham independently reports nonvanishing at conductor 109
+(\href{https://hexagonmath.org/2611.01165v1}{Hexagon 2611.01165v1});
+his released array gives $69$ modulo 109 in his conventions.
+No identification of the two eigenvector and generator normalizations
+is used here. These finite computations alone do not establish
+vanishing of a Tate--Shafarevich group for either curve.
 
 \begin{thebibliography}{9}
 \bibitem{BD}
