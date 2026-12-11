@@ -1,0 +1,9 @@
+t= 7 Delta= 1404496 odd bad a_p= [(41, -1), (2141, 1)]
+  y=1/500 sign=+1  value=0.18546617957254  exact_error_bounded_by<3.3580e-20
+  y=1/400 sign=-1  value=-0.56803542686248  exact_error_bounded_by<2.1491e-20
+  y=1/10 sign=+1  value=0.00713833021120  exact_error_bounded_by<1.3424e-23
+t= 13 Delta= -4919984 odd bad a_p= [(331, 1), (929, -1)]
+  y=1/500 sign=-1  value=-12.25433059832228  exact_error_bounded_by<3.3580e-20
+  y=1/10 sign=+1  value=0.04409837847371  exact_error_bounded_by<1.3424e-23
+Machin pi bracket width: 4.164816771878788e-24
+All interval comparisons passed.

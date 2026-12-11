@@ -98,3 +98,7 @@ The [original theta data and source code](original-theta-data.zip) now supply th
 ## Conductor-389 certificates
 
 [Download the original modular-symbol and Brandt calculations](conductor-389-certificates.zip). The cyclotomic computation at character conductor 389² gives all 389 coefficients and the leading terms 68Y³ + 287Y⁴ modulo 389. Two implementations give the same result. The auxiliary-7 example regenerates 36 integral matrices. A separate 196-state Brandt example has nonzero weighted norm and two vanishing CM test periods. The package also gives two counterexamples to proposed algebraic implications. The included guide states their hypotheses and how to replay each calculation.
+
+## Signs of two modular Fourier series
+
+[Original November 20 sign verifier](bsd_mellin_sign_verifier.py) · [Inputs, output and mathematical scope](mellin-signs.md). Using exact rational error bounds, the standalone program certifies the five sampled signs +, −, + for the first curve and −, + for the second. These give lower bounds on the number of sign changes along the specified part of the imaginary axis. The curves’ ranks are separate inputs. The recovered source supersedes the earlier missing-file entry in the conductor-389 supplement.
