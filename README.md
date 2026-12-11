@@ -1,5 +1,9 @@
 # BSD
 
+**Conductor-389 certificate calculations.** The paper gives the cyclotomic coefficient calculation, integral Manin-symbol matrices, Brandt example and the separate public theta-array comparisons. [Read the PDF](conductor389-computational-companion.pdf) · [LaTeX](conductor389-computational-companion.tex).
+
+**Arithmetic checks for prime twists.** The paper treats the two quartic sign conventions, finite central-value calculation and five Mellin sign tests, stating precisely which rank premises come from separate inputs. [Read the PDF](prime-twist-computational-companion.pdf) · [LaTeX](prime-twist-computational-companion.tex).
+
 **Ranks and central values in a family of prime quadratic twists.** [Read the manuscript](BSD.pdf) · [LaTeX source](BSD.tex)
 
 **A sharp rank bound for lattice cohomology classes of order p⁴.** This companion to the integral-annihilator paper develops the mixed-characteristic argument and a sharp integral Fourier-support bound. Historical priority remains unresolved. [PDF](a4_lattice_rank_bound.pdf) · [LaTeX](a4_lattice_rank_bound.tex).

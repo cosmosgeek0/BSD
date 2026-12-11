@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Finite second-descent tests and certified real Mellin signs for two elliptic fibres\\\large Computational companion to the prime-twist and real-origin-fibre manuscripts}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the exact inputs and finite algorithms behind two sets of computations in the November 20 successor of the BSD research record. The first gives a large-coefficient binary-quartic implementation of Fisher's second-descent pairing for twists of $y^2=x^3-28x+1$, including two Lucas-certified prime witnesses with the same prescribed congruence and opposite local signs. We explain its relationship to the later compact quartics and distinguish its local sign from the final global pairing sign. The second gives rigorous Fourier-series sign intervals at five rational imaginary heights for $y^2=x^3-28x+1$ and $y^2=x^3-28x+121$. These finite tests establish sign changes but not ranks or exact crossing counts. The general pairing, governing-field and nonvanishing theorems are already treated in the existing manuscripts. This companion preserves the computational inputs and corrected scope without claiming additional general rank results.
+\end{abstract}
+
+\section{Scope and conventions}
+The publication comparison is to the forty PDF/TeX pairs at revision
+\begin{center}\small\url{https://github.com/cosmosgeek0/BSD/tree/1687dada8d828e766aaf885e7db2c10585048669}.\end{center}
+In particular, the reduced-quartic pairing and rank-zero conclusion appear in the rank-zero and combined papers \cite{fishernote,combined}; the governing-field and ray-character comparison appear in \cite{governing}. We do not reprove those general conclusions or present the earlier large quartic as a different family. The general real-path sign-change method is known; the existing real-origin-fibre manuscript \cite{realorigin} treats the modular parametrization's primitive and refers to the classical sign-change method for the differential itself. The five certified sign samples below are finite examples, not a new universal rank bound. The purpose of this companion is to make the omitted arithmetic directly readable and repeatable.
+
+Let $E_0:y^2=x^3-28x+1$, and write $E^{(-q)}_0$ for the twist $y^2=x^3-28q^2x-q^3$. The cubic algebra is the field $K=\Q(\theta)$, $\theta^3-28\theta+1=0$. Binary quartic coefficients below are in the order $s^4,s^3t,s^2t^2,st^3,t^4$ unless explicitly stated otherwise. Values of the pairing are written multiplicatively, so $-1$ denotes the nonzero pairing value in $\frac12\Z/\Z$. The fixed two-dimensional Selmer identification and everywhere local solubility of its two basis coverings are mathematical inputs, established in the later compact treatment; a local-symbol script is not in itself a first-descent proof. The earlier sign $\tau_{\rm old}$ is a \emph{local} symbol at the new twisting prime. The later $\tau$ is the compact formula for the \emph{global} pairing. They must not be used interchangeably.
+
+\section{Recovering the original large-quartic calculation}
+\subsection{Cubic squareclasses and a rational covariant}
+The original seed calculation at $q=31$ uses
+\[
+\begin{array}{c|rrr}
+ i&a&b&m\\\hline
+1&144&23&917\\
+2&239&23&3178\\
+3&4586&575&231959
+\end{array}
+\]
+with $\alpha_i=a+b\theta$ and $N_{K/\Q}(\alpha_i)=a^3-28ab^2-b^3=m^2$. Direct multiplication in $K$ gives
+\[
+ \alpha_1\alpha_2\alpha_3=(12551+2737\theta)^2.
+\]
+The original coefficient formula is
+\begin{align*}
+ F_{a,b}={}&(-3a^2b+112b^3)s^4\\
+ &+(-4a^3+224ab^2-8b^3)s^3t\\
+ &+(168a^2b-18ab^2)s^2t^2\\
+ &+(112a^3-12a^2b)st^3\\
+ &+(-4a^3+784a^2b+56ab^2+b^3)t^4.
+\end{align*}
+Use $g_i=F_{a,b}/(31m^2)$. Their invariants are $I=1344/31^2,J=1728/31^3$, using $I=12ae-3bd+c^2$, $J=72ace+9bcd-27ad^2-27b^2e-2c^3$ for coefficients $(a,b,c,d,e)$. To reproduce the covariant in the original script, put $\varphi=12\theta/31$. For any quartic $g$ with these invariants let its auxiliary coefficient vector be
+\begin{align*}
+ h(g)={}&(3b^2-8ac,\ 4(bc-6ad),\ 2(2c^2-24ae-3bd),\\
+ &\qquad 4(cd-6be),\ 3d^2-8ce),\\
+ G_j={}&(4g_j\varphi+h_j)/3.
+\end{align*}
+Here $g_j$ denotes the $j$th coefficient (zero-based), not a new covering. In the notation of the archived implementation, $z(g)=G_0$ and the quadratic auxiliary form has coefficients $(G_0,G_1/2,G_2/6+2(I-\varphi^2)/9)$.
+
+The following three elements check the square factors in the cubic invariants:
+\[
+ \eta_1=\frac{576-184\theta}{31\cdot917},\quad
+ \eta_2=\frac{478-92\theta}{31\cdot1589},\quad
+ \eta_3=\frac{18344-4600\theta}{31\cdot231959}.
+\]
+One checks $z(g_i)=\alpha_i\eta_i^2$ by reducing powers via $\theta^3=28\theta-1$. Thus $M_0=(12551+2737\theta)\eta_1\eta_2\eta_3$ satisfies $M_0^2=\prod_i z(g_i)$. In the quadratic covariant from Fisher's formula \cite[Theorem 3.1]{fisher}, the script multiplies the three auxiliary coefficients of $g_1$ by $z(g_2)z(g_3)/M_0$ and extracts the coefficient of $\varphi^2$ (multiply the $\theta^2$ coefficient by $31^2/12^2$). The result is
+\begin{equation}\label{eq:gamma}
+ \gamma(s,t)=-\frac{3844}{9d_0}Q(s,t),\qquad
+ d_0=1438439174552471,
+\end{equation}
+where
+\begin{align*}
+ Q(s,t)={}&9990323700s^2+64402927670st+87197738503t^2,\\
+ F_1(s,t)={}&-68080s^4+5022152s^3t+78752736s^2t^2\\
+ &+328707072st^3+366245639t^4.
+\end{align*}
+These formulas specify the arithmetic of the original \texttt{bsd\_second\_descent\_fisher\_31.py}. No approximation to an elliptic period is involved.
+
+For the general $-q$ twist, scaling $g_i$ by $31/q$ scales the cubic invariant by $(31/q)^2$, the compatible square root by $(31/q)^3$, and the final covariant by $(31/q)^3$. Consequently the Hilbert-symbol arguments in squareclasses may be taken as
+\begin{equation}\label{eq:hilb}
+ A_q=-2578645q,\qquad B_q(s,t)=-31q d_0Q(s,t),
+\end{equation}
+with $qF_1(s,t)$ a local square and $B_q(s,t)\ne0$. At $q=31$, $B_{31}$ differs by a rational square from $-d_0Q$, consistently with \eqref{eq:gamma}. The form of \eqref{eq:hilb} records the original normalization; the eventual reduced formula has a different local representative.
+
+\subsection{Exact finite Hilbert checks}
+Put
+\[
+ S=\{2,3,5,7,13,17,23,31,41,131,227,1319,2141,2549\}.
+\]
+The archive uses the finite-support assertion of Fisher's formula (Remark 3.3) on these explicit locally soluble quartics. To clarify the role of this set, it contains the old exceptional primes from the coefficients and their denominators, the discriminant primes, and the small primes used for local witnesses. At a good odd place outside $S\cup\{q\}$ the ordinary finite-field/local-solubility argument for the covariant permits a trivial local contribution. This step, and identification of the fixed first-Selmer space, are prerequisites for converting the finite product into a global pairing. They are not inferred from the finite-product code alone. The later reduced model proves the pairing with a smaller and simpler support.
+
+For $a=p^eu,b=p^fv$ with $p\nmid uv$ and $p$ odd, compute
+\[
+ (a,b)_p=(-1)^{ef(p-1)/2}\left(\frac{u}{p}\right)^f
+                         \left(\frac{v}{p}\right)^e.
+\]
+At $p=2$ the exponent of $-1$ is
+\[
+ \frac{u-1}{2}\frac{v-1}{2}+e\frac{v^2-1}{8}+f\frac{u^2-1}{8}\pmod2.
+\]
+Test a nonzero local square by even valuation and a square unit (unit $1\bmod8$ at $2$). For the original $q=31$ input, all the following choices use $t=1$:
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$&2&3&5&7&13&17&23\\\midrule
+$s$&0&4&0&5&0&3&1\\
+symbol&+&+&$-$&$-$&$-$&$-$&+\\\midrule
+$p$&31&41&131&227&1319&2141&2549\\
+$s$&1&4&0&2&0&1&0\\
+symbol&+&+&+&$-$&$-$&+&+\\\bottomrule
+\end{tabular}
+\end{center}
+The script tests $31F_1(s,1)$ and computes the Hilbert symbol at each row. The six negative finite places have product $+1$. At the real place $(s,t)=(0,1)$ is a local point, and both arguments in \eqref{eq:hilb} are negative; the real symbol is $-1$.
+
+The archived uniform-check program loops through $s=0,\ldots,\min(4p+150,16000)-1$ with $t=1$ at each fixed prime, accepting the first local square with $Q(s,1)\ne0$. At the twisting prime it instead tests the residue roots $r$ and $s=r+pq'$ for $1\le q'<80$. This search is a finite witness algorithm, not an assertion that these bounds always find a local point for every prime twist. Its five actual additional cases give the following negative finite places, with real symbol $-1$ in every row.
+\begin{center}\small
+\begin{tabular}{rlc}
+\toprule
+$q$&negative finite places&product including $\infty$\\\midrule
+631&5,13,23,131&$-1$\\
+647&7,131,227,2549&$-1$\\
+1231&5,7,17,131,227,2549&$-1$\\
+1439&5,17,131,1319&$-1$\\
+1663&17,23,131,1319&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+These are the archived successful checks; the later compact criterion confirms the same global sign. The meaning under the fixed-Selmer and finite-support inputs is a nondegenerate first Cassels--Tate pairing on the two-dimensional space. A rational Kummer class is in its radical, so this forces rank zero and $\Sha[2]\cong(\Z/2)^2$. Bilinearity excludes an order-four class: its double would be a nonzero radical element on $\Sha[2]$. Thus the $2$-primary group is also $(\Z/2)^2$ in this situation. The general argument and local inputs belong to \cite{fishernote}; no complex central value is certified by the Hilbert computations here. In particular, zero local $H^1(\Q_q,E[2])$ does not imply that the Brauer evaluation at $q$ is trivial.
+
+\section{Two large exact witnesses with the same local squareclasses}
+\label{sec:bigprimes}
+The earlier governing-field construction in the successor \S\S571,576,578--579 uses
+\[
+ M=8\prod_{p\in S,\,p\ne2}p=1161644919817261523793240,
+ \qquad C_0=-2578645\cdot31d_0.
+\]
+The fixed class is $q\equiv631\pmod M$. At the seed $q=631$ the cubic is irreducible, the large quartic has a unique simple root $484$, $C_0\equiv400$, $Q(484,1)\equiv9\pmod{631}$. Also the resultant of $F_1(X,1),Q(X,1)$ is $562\bmod631$ and the quartic discriminant is $124\bmod631$ in the archive. The new place has local symbol $+1$. Since the total symbol at the seed is $-1$, the product at the fixed places, including infinity, is $-1$.
+
+The squareclasses at the fixed places do not change in the prescribed congruence. At the new twisting place, take the unique simple root $r$ and lift it so that $qF_1(s,1)$ is a nonzero square. If $Q(r,1)$ is nonzero modulo $q$ and $q\notin S$, the odd Hilbert formula at valuation one gives
+\[
+ \tau_{\rm old}(q)=\left(\frac{C_0 Q(r,1)}q\right).
+\]
+Here $q\equiv7\pmod8$ and the two negative factors in \eqref{eq:hilb} give the stated orientation. Thus the total sign on this congruence and inertness class is $-\tau_{\rm old}(q)$, not $\tau_{\rm old}(q)$. We record two exact witnesses from the original Lucas checker.
+\begin{align*}
+ q_+&=8131514438720830666553311=631+7M,\\
+ q_-&=11616449198172615237933031=631+10M.
+\end{align*}
+The factorizations of $q_\pm-1$ have only exponent-one factors:
+\begin{align*}
+ q_+-1={}&2\cdot3\cdot5\cdot7\cdot67\cdot51217\cdot2822707\cdot3997582207,\\
+ q_--1={}&2\cdot3\cdot5\cdot7\cdot11\cdot1201\cdot18013\cdot1878641\cdot123733861.
+\end{align*}
+The original code verifies the smaller factors with the deterministic 64-bit Miller--Rabin bases. Alternatively all those factors can be verified by trial division through their integer square roots. For the respective witnesses $a=6,7$, test $a^{q-1}\equiv1\bmod q$ and
+\[
+ \gcd(a^{(q-1)/\ell}-1,q)=1\qquad(\ell\mid q-1,\ \ell\ \text{prime}).
+\]
+This is Lucas's primality criterion using the full factorization; it certifies these integers as prime, not probable primes.
+
+The modular polynomial calculations use ascending coefficients, reduce modulo $q$ at each step of repeated squaring, and compute the monic gcd by Euclidean division. For each prime the gcd of $X^q-X$ with $X^3-28X+1$ is $1$, certifying cubic irreducibility. For $F_1(X,1)$ it is $X-r$, and the derivative at $r$ is nonzero. The original checker reports:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+&unique simple root $r$&$(C_0Q(r,1)/q)$\\\midrule
+$q_+$&4143130282725631647269129&$+1$\\
+$q_-$&1500973064531336180020977&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+The two witnesses have identical prescribed local squareclasses and opposite global first-pairing signs. In the old notation, $\tau_{\rm old}=+1$ gives the negative pairing, while $\tau_{\rm old}=-1$ gives the zero alternating pairing on the two-dimensional $\Sel_2$. Under the same descent hypotheses, in the latter case the image of $\Sel_4\to\Sel_2$ is all of $\Sel_2$. This is a persistence statement, \emph{not} a rank-two conclusion: lifts can arise from higher-order Tate--Shafarevich classes. The archive's Chebotarev conclusion is a statement about the conjugacy-invariant sign at a unique fixed root in the indicated finite radical extension. The later governing-character paper provides the simpler field calculation and densities, so we do not add a separate density theorem from these two witnesses.
+
+\section{Later normalization and additional exact controls}
+The later reduced quartics are
+\begin{align*}
+ G_1&=(-16,-24,24,8,-1),\
+ G_2&=(-4,16,12,-28,3),\
+ G_3&=(-4,8,60,64,15).
+\end{align*}
+The successor \S599 records the exact identities for the first two large quartics:
+\[
+ F_{144,23}(M_1(s,t))=917^4G_1(s,t),\quad
+ F_{239,23}(M_2(s,t))=3178^4G_2(s,t),
+\]
+where
+\[
+ M_1=\begin{pmatrix}-115&29\\12&-11\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}107&-132\\3&26\end{pmatrix}.
+\]
+The old quartic covariant need not look like the final local representative after such changes of variables. The compact normalization in \cite{fishernote} gives the global pairing for the eligible primes as
+\[
+ \tau(q)=\left(\frac{r_q(3r_q+1)}q\right),
+\]
+where $r_q$ is the unique root of $G_1(X,1)\bmod q$. Thus the negative \emph{compact} sign corresponds to rank zero by that theorem, whereas the positive \emph{old local} sign in Section~\ref{sec:bigprimes} produces the same conclusion. This sign correction is important in reusing the earlier checkers.
+
+For a separate smaller-modulus control use $U=2r$ and
+\[
+ P(U)=U^4+3U^3-6U^2-4U+1=-G_1(U/2,1),\qquad B=8\cdot41\cdot2141=702248.
+\]
+The original rayclass prime-pair checker uses the same deterministic primality bases and the following four roots and signs. After division by $X-u$, the cubic quotient $H(X)$ must satisfy $\gcd(H,X^q-X)=1$, ensuring factorization type $(1)(3)$. Evaluate $u(3u+2)$ by Euler's criterion; its factor of $4$ relative to the compact radicand is a square.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$q$&$q\bmod B$&$u$&compact $\tau$\\\midrule
+8427607&631&1877628&$-1$\\
+30899543&631&22551465&$+1$\\
+2108047&1303&1797677&$+1$\\
+35815951&1303&32741860&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+These actual controls disprove dependence on the specified cyclotomic residue class alone. At the additional archived prime $3583$ the root $u=2650$ gives negative sign, $r=1325$ and radicand $1190\bmod3583$. The local filters hold and the original curve's point count gives $a_{3583}=-17$. The prior control $q=1303$ has compact sign $+1$ and $a_{1303}=71$. Both traces are $7\bmod8$. Thus that trace residue together with the common local squareclass filters does not determine the sign. These are exact finite Frobenius comparisons, not new complex-rank computations. The successor separately imports rank and analytic-rank results for a number of small twists; those are not checked by the point-count script. No all-primes congruence between these signs and complex central values is asserted.
+
+One additional useful input from the compact checker is the pair of rational covering points at $q=1567$:
+\[
+ G_2(255,124)=1567\cdot3102^2,\qquad
+ G_3(-447,349)=1567\cdot6063^2.
+\]
+The equalities are exact integer substitution. The project uses them with the independently established covering-to-Kummer-class identification. They are not an independent proof of a complex central order.
+
+\section{Five certified signs of the complex newform}
+\label{sec:signs}
+The original November 20 script \texttt{bsd\_mellin\_sign\_verifier.py} was recovered complete, unmodified (4570 bytes) and rerun in the preceding recovery. It supplies a separate example of a useful exact analytic check. Here we include its mathematical acceptance test rather than relying on printed decimals.
+
+Let $E_t:y^2=x^3-28x+t^2-48$ for $t=7,13$, and let $f_t$ be the weight-two normalized elliptic newform. The discriminants and odd bad coefficients are
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+$t$&$\Delta_t$&odd bad $(p,a_p)$\\\midrule
+7&$1404496=2^4\cdot41\cdot2141$&$(41,-1),(2141,1)$\\
+13&$-4919984=-2^4\cdot331\cdot929$&$(331,1),(929,-1)$\\\bottomrule
+\end{tabular}
+\end{center}
+For odd primes, count affine solutions by the Legendre character of $x^3-28x+t^2-48$. Thus $a_p=p-\#\{(x,y)\in\F_p^2:y^2=x^3-28x+t^2-48\}$. At the indicated nodal reductions this is $\pm1$, since the discriminant valuation is one. The integral equations at 2 are minimal (discriminant valuation four is less than twelve) and their reductions are cuspidal; hence reduction is additive and $a_2=0$. The recursion is multiplicative on coprime factors; at good primes use $a_{p^j}=a_pa_{p^{j-1}}-pa_{p^{j-2}}$, and at bad primes $a_{p^j}=a_p^j$. All coefficients through 14000 are generated from point counts and these recursions. The original program checks the odd bad reduction valuations and signs.
+
+Set $M_f=14000$ and $D_f=10^{36}$. For a specified rational height $y$, write $q_y=e^{-2\pi y}$. Bracket $\pi$ by the Machin identity using alternating arctangent partial sums with 16 and 8 terms for $1/5$ and $1/239$, respectively (the even number of terms is the lower bound, and the next term gives the upper bound). The bracket width is less than $4.165\cdot10^{-24}$. For the indicated heights $0<2\pi y<1$, so alternating exponential sums of degrees 39 and 40 applied at the appropriate endpoints give rational bounds $q_-\le q_y\le q_+$. Use
+\[
+ q_0=\lfloor D_f q_-\rfloor/D_f
+\]
+and evaluate $\sum_{n=1}^{M_f}a_n q_0^n$ by fixed-point Horner, flooring after each multiplication. Let $A$ be its output divided by $D_f$. Every rounding error has magnitude at most $1/D_f$. The original program uses the conservative bound $M_f/(D_f(1-q_0))$ for their propagation. The perturbation from $q_0$ to $q_y$ is at most
+\[
+ 2(q_+-q_0)\frac{1+q_+}{(1-q_+)^3}
+\]
+by $|a_n|\le2n$ and the derivative of the geometric series. Finally take $\bar q=\lceil10^6q_+\rceil/10^6<1$. The infinite tail is bounded by
+\[
+ 2\bar q^{M_f+1}\left(\frac{M_f+1}{1-\bar q}
+                     +\frac{\bar q}{(1-\bar q)^2}\right).
+\]
+Let $\mathcal E$ be the sum of the three bounds. All acceptance comparisons $|A|>\mathcal E$ are exact comparisons of rational numbers. The following finite-series values are for orientation only; the displayed errors are rounded \emph{up} from the exact certified comparison, not a second test using floating-point numbers.
+\begin{center}\small
+\begin{tabular}{crlrc}
+\toprule
+$t$&$y$&finite approximation&error upper bound&sign\\\midrule
+7&$1/500$&$0.18546617957254$&$3.36\cdot10^{-20}$&+\\
+7&$1/400$&$-0.56803542686248$&$2.16\cdot10^{-20}$&$-$\\
+7&$1/10$&$0.00713833021120$&$1.35\cdot10^{-23}$&+\\
+13&$1/500$&$-12.25433059832228$&$3.36\cdot10^{-20}$&$-$\\
+13&$1/10$&$0.04409837847371$&$1.35\cdot10^{-23}$&+\\\bottomrule
+\end{tabular}
+\end{center}
+The error bound applies to the full fixed-point output $A$, not to the rounded finite approximation printed in the table. The gap between the printed values and zero is much larger than either error. The original five rational comparisons passed. By additivity at 2 the conductors satisfy $N_7\ge4\cdot41\cdot2141$ and $N_{13}\ge4\cdot331\cdot929$, both greater than $500^2$. Hence all sample heights are strictly above the respective Fricke fixed heights $1/\sqrt{N_t}$. Continuity and the strict signs certify at least two real sign changes for the first curve and at least one for the second. They do not establish uniqueness, exact crossing counts, or algebraic ranks.
+
+\subsection{Meaning of the sign-change test}
+For an arbitrary elliptic newform with conductor $N$ and root number $w=(-1)^\sigma$, let
+\[
+ g(x)=e^x f(ie^x/\sqrt N),\quad x\in\mathbb R,
+ \quad \sigma\in\{0,1\}.
+\]
+The exact completed Mellin identity is
+\[
+ \Lambda(1+z)=\int_{\mathbb R}g(x)e^{zx}\,dx,
+ \qquad g(-x)=w g(x).
+\]
+Decay at the cusp and Fricke symmetry justify derivatives under the integral. Suppose the analytic order is $2m+\sigma$. Then the half-line moments of $g$ against $x^{2j+\sigma}$ vanish for $0\le j<m$. If there are only $k<m$ sign changes at positive $x_1,\ldots,x_k$, the polynomial $\prod_i(x^2-x_i^2)$, multiplied by $g(x)x^\sigma$, has constant sign and is nonzero on an interval. Its integral is nonzero; on expansion it is a combination of those vanished moments, a contradiction. Thus
+\[
+ \ord_{s=1}L(E,s)\le 2\nu(E)+\sigma,
+\]
+where $\nu(E)$ counts the positive-half-line sign changes, not all zeros. Finiteness follows from real analyticity and eventual strict positivity: for $y\ge1/3$, $q=e^{-2\pi y}<1/7$ and $q^{-1} f(iy)\ge 3-2/(1-q)^2>0$. At a sharp count $\nu=m$ and with all the lower moments zero, the first surviving completed derivative is twice the positive integral of $|g(x)|x^\sigma\prod_i|x^2-x_i^2|$. This is the classical sign-change mechanism as used in the archive \S\S467--468; it is an upper analytic-order certificate only when the sign-count upper bound itself is proved. The new sign samples supply \emph{lower} bounds on the number of changes, and do not supply such an upper bound.
+
+The original \S469 calls the two curves rank-three fibres, importing independently supplied rank and analytic-order claims. The five-sign script does not establish those imported statements. In particular, \emph{if} the separate rank-three and odd-sign assertions for $E_7$ are invoked, the two strict sign changes contradict a proposed universal bound $\nu(E)\le(\operatorname{rank}E(\Q)-1)/2$, or the equality of analytic order with $2\nu+\sigma$. The five signs stand independently of those inputs. This companion preserves the exact sign example and its conditional use, not an extra rank theorem or counterexample to BSD.
+
+\section{Recovery details and exact replay inputs}
+The November 20 successor was read in line ranges from its original Library source. Its raw-byte materialization was unavailable in this preparation; its text and the relevant prime-twist checker texts were directly readable. Their algorithms, coefficients and proof boundaries are given above, and a small transcribed replay of the specified numerical checks accompanies the manuscript. This transcribed replay passed all included checks in the present preparation. It is not represented as the recovered original prime-twist file bytes. The Mellin sign verifier was recovered as original bytes, and the included file has SHA-256
+\begin{center}\scriptsize\texttt{bf9d61d2318789330749e9cf5a92d7aa9db4bf13619f51741ffa66622aecfb96}.\end{center}
+The earlier recovery passed all five of its rational comparisons. Exact source locations (line positions in the successor, not in the new PDF) are:
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}}
+\toprule
+Item & Source locator and qualification\\\midrule
+Sign-change lemma and examples & \S\S467--469, lines 343--434; original \texttt{bsd\_mellin\_sign\_verifier.py}. Rank-three inputs imported separately.\\[3pt]
+Original seed and fixed-place method & \nolinkurl{bsd_second_descent_fisher_31.py}; successor \S\S570--571, lines 1853--1897, for the five uniform checks and seed. The original finite script assumes the first Selmer identification.\\[3pt]
+Opposite large-prime signs & \S576 and \S\S578--579, lines 1950--2024; \nolinkurl{bsd_two_chebotarev_second_descent_classes.py}. The conditional Selmer persistence statement is not a point certificate.\\[3pt]
+Reduced quartics & \S\S599--604, lines 2250--2311; \texttt{bsd\_reduced\_quartic\_heisenberg.py}. Use the later compact global sign.\\[3pt]
+Rayclass controls & \S\S620--621 within lines 2390--2419; \nolinkurl{bsd_fisher_rayclass_prime_pairs.py}. The companion governing-character paper contains the general field theorem.\\\bottomrule
+\end{tabular}
+\end{center}
+The archive's further statements about complex central-value congruences, higher Cassels--Tate lifts and actual analytic ranks are not inferred from the checks in this paper. The purpose is finite computation with exact scope, without republishing the full twist or Fourier papers.
+
+\paragraph{AI disclosure.} The original calculations, recovery and mathematical presentation used AI assistance, including OpenAI ChatGPT. The byline consists solely of the two contact addresses. No independent specialist endorsement or historical priority is asserted. No general BSD equality is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{fisher} T. Fisher, \emph{On binary quartics and the Cassels--Tate pairing}, Res. Number Theory 8 (2022), article 74, Theorem 3.1 and Remark 3.3. \url{https://doi.org/10.1007/s40993-022-00376-z}.
+\bibitem{fishernote} \emph{An explicit 2-Selmer and Cassels--Tate criterion for a family of quadratic twists}, pinned BSD archive, \texttt{fisher-twist-rank-zero.tex} (includes the corrected compact pairing and analytic subfamily).
+\bibitem{combined} \emph{Ranks and central values in a family of prime quadratic twists}, pinned BSD archive, \texttt{BSD.tex}.
+\bibitem{governing} \emph{A quartic governing character for a twist family}, pinned BSD archive, \texttt{quartic-governing-character.tex}.
+\bibitem{realorigin} \emph{Real origin fibres of modular parametrizations}, pinned BSD archive, \texttt{real-origin-fibres.tex}; see its discussion of the classical Mazur--Swinnerton-Dyer sign-change method and Delaunay's treatment.
+\end{thebibliography}
+\end{document}

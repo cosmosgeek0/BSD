@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Exact arithmetic at conductor 389: modular symbols, Mellin intervals and finite quaternionic tests\\\large Computational companion, with a comparison of the conductor-109 and conductor-389 CM moments}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We assemble exact computational evidence from the November 17 research compilation, with its subsequent normalization corrections. For the curve $y^2+y=x^3+x^2-2x$, a primitive integral plus modular symbol and its first cyclotomic layer certify a mod-$389$ leading degree of three. A separate outward-rounded Mellin computation certifies the complex analytic order two, and a two-prime reduction test establishes two independent, $389$-saturated points. We give the arithmetic interpretation of the cyclotomic computation conditional on the specified integral upper divisibility. At coefficient prime $13$, we reproduce the finite level-seven trace calculation, and exhibit a definite 196-state Brandt model where a primitive vector of nonzero weighted norm is missed by two designated CM evaluations. Finally we explain the exact contractions of the published auxiliary-$1783$ and auxiliary-$5749$ theta tables. These tests use different coefficient primes and variables and must not be identified with one another. This is a reproducibility companion to the existing period and finite-moment papers, not an additional general rank theorem.
+\end{abstract}
+
+\section{Scope, models and conventions}
+We fix the public repository revision
+\begin{center}\small\url{https://github.com/cosmosgeek0/BSD/tree/1687dada8d828e766aaf885e7db2c10585048669}.\end{center}
+The companion is confined to the finite computational evidence identified in the December 11 recovery. The forty PDF/TeX pairs and source map at this revision were compared in that recovery; in particular the existing ordinary-period paper already gives the small trace blocks, the finite-Selmer-certificate paper already gives the conditional arithmetic consequences of the CM moments, and the central-derivative papers give other methods for the ordinary complex $L$-function. The present contribution is the input, exact method, checkable output and normalization of specific computations, not a restatement of those general theorems.
+
+Put
+\[
+ E:\quad y^2+y=x^3+x^2-2x,\qquad N=389.
+\]
+Its minimal invariants are $c_4=112$, $c_6=-856$, $\Delta=389$. Reduction at $389$ is split multiplicative since $95^2\equiv856\pmod{389}$. The global root number is $+1$. Write $f(z)=\sum_{n\ge1}a_ne^{2\pi inz}$ for the weight-two normalized newform. The coefficient recursion is
+\[
+ a_1=1,\qquad a_{mn}=a_ma_n\ ((m,n)=1),\qquad
+ a_{p^j}=a_pa_{p^{j-1}}-p a_{p^{j-2}}
+\]
+at good primes, and $a_{389^j}=1$. For odd good $p$, count the point at infinity and evaluate the quadratic discriminant $1+4(x^3+x^2-2x)$ at every $x\in\F_p$. At $2$ enumerate the four affine pairs. For example the counts at $2,3,5,7,11,13$ are $5,6,9,13,16,17$.
+
+There are three distinct $p$-adic calculations below. The cyclotomic coordinate $Y=\gamma_{\rm cyc}-1$ has coefficient prime $389$ and generator with cyclotomic character $1+389$. The CM coefficients at the same prime use an anticyclotomic variable $X$. The level-seven trace and 196-state model use coefficient prime $13$. Neither an integer binomial coefficient at one of these primes nor a complex Mellin integral is a numerical approximation to the other.
+
+\section{Two rational directions and an exact complex certificate}
+\subsection{Independence by reductions}
+The original lower-bound program uses $P=(0,0)$ and $Q=(1,0)$, with the usual chord-and-tangent group law on the displayed integral Weierstrass equation. For the two indicated good reduction primes, it counts points and computes the cofactor multiples as follows.
+\begin{center}\small
+\begin{tabular}{rrrrl}
+\toprule
+$q$ & $\#E(\F_q)$ & $h$ & $hP$ & $hQ$\\ \midrule
+5749&5835&15&$(5702,3806)$&$(786,4033)=94(hP)$\\
+11717&11670&30&$(5145,1579)$&$(10195,7157)=364(hP)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each displayed $hP$ is nonzero of order $389$ and $\#E(\F_q)=389h$. The determinant of the two rows $(1,94),(1,364)$ is $270\bmod389$. The good reduction count at 2 excludes rational $389$-torsion. Thus any relation $aP+bQ=0$ forces $389\mid a,b$, and division by 389 and iteration show independence. The same reductions applied to $389R=aP+bQ$ show that the span of $P,Q$ is $389$-saturated. The program checks the reductions and multiples, not a descent upper bound. The Frobenius polynomial at 3 has discriminant $-8$, nonsquare modulo 389; $E[389]$ is irreducible. It is absolutely irreducible as well: complex conjugation has its two distinct eigenlines defined over $\F_{389}$, so any common invariant line over the algebraic closure would already be defined over $\F_{389}$.
+
+\subsection{Mellin identity and rigorous quadrature}
+By the analytic-rank-zero theorem for modular elliptic curves, the independent rational points imply $L(E,1)=0$. Alternatively the exact plus symbol in Section~\ref{sec:cyclo} proves that vanishing directly. The even functional equation gives $L'(E,1)=0$. Put $c=2\pi/\sqrt N$. The completed function is
+\[
+ \Lambda_E(s)=c^{-s}\Gamma(s)L(E,s).
+\]
+Changing variables in its Mellin integral, using Fricke symmetry and differentiating twice at 1 gives
+\begin{equation}\label{eq:Mellin}
+ L''(E,1)=2c\int_1^\infty f(iy/\sqrt N)(\log y)^2\,dy.
+\end{equation}
+The vanishing of both lower derivatives is essential when undoing the completion.
+
+The original certificate retains $M=120$ Fourier terms, integrates on $[1,B]$ with $B=40$, and uses composite Simpson quadrature of mesh $h=1/100$. All endpoints are integers divided by $10^{30}$, rounded outward after each arithmetic operation. Square roots use integer square-root bounds. The Machin formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ is bracketed by alternating series with 50 terms. To bound $e^{-x}$, reduce by powers of two to $0\le z\le1$, use the alternating Taylor polynomial through degree 40 with error $z^{41}/41!$, then square back. For $\log y=k\log2+\log u$ with $1\le u\le2$, use
+\[
+ \log u=2\sum_{j=0}^{39}\frac{t^{2j+1}}{2j+1}+R,
+ \quad t=\frac{u-1}{u+1},\quad
+ |R|\le\frac{2t^{81}}{81(1-t^2)}.
+\]
+Here and below the underlying bounds, not floating-point labels, are used for acceptance.
+
+For completeness the error budget is explicit. Set $S_j=\sum_{n\ge1}n^je^{-cn}$. Use $|a_n|\le d(n)\sqrt n\le2n$. The bounds $16,1,2,6,22$ for the first five derivatives (including derivative zero) of $(\log y)^2$ on $[1,40]$ yield the following fourth derivative bound by Leibniz's rule:
+\[
+ D_4=2(16c^4S_5+4c^3S_4+12c^2S_3+24cS_2+22S_1).
+\]
+The $S_j$ are computed by the rational functions obtained from $z/(1-z)$ by applying $(z\,d/dz)^j$, $z=e^{-c}$. Simpson's error in \eqref{eq:Mellin} is at most $2c(B-1)h^4D_4/180$. Since $\log y\le y-1$ for $y\ge1$, integration of each omitted Fourier term gives the bound
+\[
+ E_n=\frac{8e^{-c(M+1)}}{c^2(M+1)^2(1-e^{-c})}.
+\]
+For $y\ge B$, bound $\log y\le\log B+(y-B)/B$ and sum the integrated exponential terms. This gives
+\[
+ E_y=\frac{4e^{-cB}}{1-e^{-cB}}
+ \left((\log B)^2+\frac{2\log B}{Bc}+\frac{2}{B^2c^2}\right).
+\]
+Thus every discarded contribution is included. The recovered exact calculation gives the following outward-readable decimal bounds.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Quantity & interval or upper bound\\\midrule
+finite Simpson sum&$[1.51855022934017455,\ 1.51855022934017456]$\\
+Simpson error&$<0.000058703094$\\
+Fourier tail&$<3.586\cdot10^{-19}$\\
+infinite-height tail&$<0.000166032309$\\
+$L''(E,1)$&$[1.51832549393738255,\ 1.51877496474296656]$\\\bottomrule
+\end{tabular}
+\end{center}
+In the original JSON the enclosure has 30 digits at each endpoint. In particular $L''(E,1)>1$, so the analytic order is exactly two, independently of any $389$-primary Selmer argument.
+
+The same program treats the quadratic twist by $-2$, with model $y^2=x^3-2x^2-8x-2$, conductor $64\cdot389=24896$, positive root sign, and odd quadratic character $\eta=\chi_{-8}$ (zero on even integers; $+1$ on $1,3\bmod8$ and $-1$ on $5,7\bmod8$). The conductor and sign use the quadratic-twist formula for the relatively prime conductors $389$ and $8$: the sign multiplier is $\eta(-389)=1$. Put $c_F=2\pi/\sqrt{24896}$. The center is the convergent sum
+\[
+ 2\sum_{n\ge1}\eta(n)a_n e^{-c_Fn}/n.
+\]
+Use $M=2000$ and the tail $4e^{-c_F(M+1)}/(1-e^{-c_F})$ (bounded by $103\cdot10^{-30}$). The exact interval is
+\begin{align*}
+[&2.788458198976694908131659081732,\\
+ &2.788458198976694908131659092573].
+\end{align*}
+This proves analytic order zero for the twist, hence its rank zero and finite Tate--Shafarevich group by the established analytic-rank-zero theorem. It does not transfer a $\Sha$-finiteness conclusion to $E$.
+
+The recovered Mellin and two-point scripts have been run again in the present preparation; their output agrees with the archived values. A separate coefficient audit recomputes the 303 prime coefficients and all coefficients through 2000 using its independent recurrence. For the exact serialized array including $a_0=0$, its SHA-256 is
+\begin{center}\scriptsize\texttt{81d47da2783671de38a3ef3d2e8c39ba5014244673ce2f06816434d99b8a88f4}.\end{center}
+
+\section{A cyclotomic certificate at coefficient prime 389}\label{sec:cyclo}
+\subsection{Integral Manin computation}
+Set $p=N=389$. Use the ordered bottom rows $(1,i)$ for $0\le i<p$, followed by $(0,1)$, on $\mathbb P^1(\F_p)$. A generator with bottom row $(c,d)$ denotes the path $\{g0,g\infty\}$ for a determinant-one lift $g$. For a function $v$ on these generators impose
+\begin{align*}
+ v(c,d)+v(d,-c)&=0,\\
+ v(c,d)+v(d,-c-d)+v(-c-d,c)&=0,\\
+ v(c,d)-v(-c,d)&=0.
+\end{align*}
+The last equation is the plus projection. For rational endpoints $x,y$, evaluate $\{x,y\}$ as $\{\infty,y\}-\{\infty,x\}$; each path to a rational endpoint is decomposed into its consecutive continued-fraction convergents. For consecutive fractions $a/b,c/d$ with $cb-ad=\epsilon=\pm1$, the bottom row of the edge from $a/b$ to $c/d$ is $(\epsilon d,b)$, in the specified convention. At $\ell\ne389$ use the determinant-$\ell$ branches $z\mapsto\ell z$ and $z\mapsto(z+j)/\ell$ for $0\le j<\ell$, acting on endpoints. At $389$ omit the first branch. This specifies the integer Hecke rows before modular reduction.
+
+Row reduction of the relations modulo $389$ gives rank $357$, hence plus dimension $33$. Adding the $T_2=-2$ equations gives total rank $389$ in 390 variables. Normalize the resulting mod-$389$ eigenline by its first nonzero component, index 5 (zero-based). The producer balances twice this vector in $[-194,194]$, and checks that the lift is primitive over $\Z$. The lift satisfies the relations and $T_2$ equation over $\Z$, not merely modulo $389$. It checks every integer Hecke row at $\ell=2,3,5,7,11,13,17,19,23,29,31$. The rank over $\F_{389}$ bounds the dimension of the rational eigenspace by one; the integer lift proves equality. The rational plus symbol of the actual elliptic newform lies on this line, as its $T_2$ eigenvalue is $-2$. The degree-zero cusp boundary has $T_2=3$, so it cannot supply another such line. This is an eigenline identification, not an assertion of a Sturm bound from the small primes.
+
+The output contains the full 390-component integer vector $\phi$ and satisfies $\phi\{\infty,0\}=0$. Since it is a nonzero scalar multiple of the actual plus-period functional, this provides the exact central vanishing used above.
+
+\subsection{Period units and the first layer}
+The relative versus absolute period matters. Write $H_{\rm rel}=H_1(X_0(p),\text{cusps};\Z_p)^+$ and $H_{\rm abs}=H_1(X_0(p);\Z_p)^+$. The rational-cusp boundary has $T_2=3$, hence $(T_2-3)H_{\rm rel}\subset H_{\rm abs}$. On the primitive eigensymbol this operator acts as $-5$, a $389$-unit. It follows that restriction to absolute homology remains primitive. The optimal quotient gives a surjection of integral homology, and the plus projection divides only by two. For any minimal-degree isogeny from $E$ to the optimal curve, a $389$-divisible degree would, by residual irreducibility, force all of $E[389]$ into the kernel, allowing factorization through multiplication by $389$ and reducing the degree. Thus the isogeny changes the period by a $389$-unit. The squarefree-level Manin constant result of \cite{ces} and the canonical-period comparison in \cite[\S3.3]{skinner} give the needed $389$-unit comparison to the ordinary $L_p$ normalization. No numerical real period is divided out.
+
+At a split multiplicative coefficient prime $a_p=1$ the ordinary modular-symbol measure has value $a_p^{-n}[a/p^n]^+=[a/p^n]^+$ on the basic residue class; see \cite[\S3]{sw}. For each $r=1,\ldots,p-1$ put $\widetilde r=r^p\bmod p^2$, the Teichm\"uller lift. With $\gamma_{\rm cyc}$ mapped to $1+p$, define
+\begin{equation}\label{eq:cyclo}
+ b_j=\sum_{r=1}^{p-1}\phi\{\infty,\widetilde r(1+p)^j/p^2\},
+ \qquad 0\le j<p,
+\end{equation}
+where the numerator is taken in $[1,p^2-1]$. This enumerates every unit once. For $P_2(Y)=\sum_j b_j(1+Y)^j$, the archive outputs
+\begin{align*}
+ ([Y^k]P_2\bmod389)_{k=0}^{15}={}&(0,0,0,68,287,287,36,213,371,244,221,250,177,90,145,117).
+\end{align*}
+The Iwasawa algebra maps to the first cyclotomic group ring by quotienting by $(1+Y)^p-1$. Modulo $p$ this relation is $Y^p=0$. The displayed first nonzero coefficient at degree 3 is therefore the actual mod-$p$ leading degree of $L_p(E)$, up to the checked unit, not just a lower bound in a finite quotient. We obtain
+\[
+ \mu(L_p(E))=0,\qquad \lambda(L_p(E))=3.
+\]
+Reversing the reciprocity generator replaces $Y$ by $-Y/(1+Y)$ and preserves both assertions. The coefficient 68 itself depends on the displayed symbol normalization.
+
+\subsection{Independent checks and the arithmetic boundary}
+The independent audit uses sparse row elimination, determinant-one Farey-parent paths (rather than the continued-fraction routine), and direct unit enumeration with Fermat-quotient wild labels. It checks all 150,932 unit evaluations, all 390 full $U_{389}$ equations and the 388 integral distribution relations from $p^2$ to $p$. All 389 group-ring coefficients agree. The compact JSON is reproduced byte for byte in the completed December 11 recovery. The SHA-256 of the vector serialized as compact JSON is recorded for each input:
+\begin{center}\scriptsize
+\begin{tabular}{l}
+primitive plus symbol:\\
+\texttt{f1d20da1c5d7c1285c677df34f4b06fb68d060d7b25e7760f5c631d754f259f2}\\
+cyclotomic integer coefficients:\\
+\texttt{666f5016e2786baf96538bab3d70bcc1d3197426c634a4879e377880cd8cdebe}\\
+\end{tabular}
+\end{center}
+
+The later master \S64 separates the Selmer implication from this computation. To make that separation explicit, suppose the actual integral upper divisibility holds: $X_{\rm Gr}$ is $\Lambda=\Z_p[[Y]]$-torsion and $\operatorname{char}(X_{\rm Gr})\mid L_p(E)$ in the canonical-period normalization. With Skinner's raw condition at $p$ (the full local quotient, rather than just inertia) the split multiplicative comparison in \cite[Propositions 2.3.2, 2.3.3(i), \S3.2]{skinner} gives
+\[
+ 0\longrightarrow \Lambda/(Y)\longrightarrow X_{\rm Gr}
+ \longrightarrow X_{\rm raw}\longrightarrow0,
+\]
+and $X_{\rm raw}$ has no nonzero finite submodule. Thus $\mu(X_{\rm raw})=0$ and $\lambda(X_{\rm raw})\le3-1=2$. By the structure theorem it is finitely generated over $\Z_p$; the no-finite-submodule property removes its $\Z_p$-torsion. It is free of rank at most two. The classical Selmer classes inject into the raw invariants at $Y=0$: global invariants in the cyclotomic coinduced module vanish by residual irreducibility; at $p$ the Tate Kummer image comes from $H^1(\Q_p,\mu_{p^\infty})$, hence maps to zero in the unramified ordinary quotient. Away from $p$ the usual unramified conditions are compatible. The residual classical Selmer group consequently has dimension at most two. In conjunction with the independent points this would give rank exactly two and $\Sha(E/\Q)[389^\infty]=0$, without assuming full BSD. The master records an additional proposed integral-divisibility transfer via Hida specialization. We do not certify that separate arithmetic input merely by replaying the finite polynomial. In particular, neither the exact central Mellin value nor the mod-$389$ polynomial by itself computes the whole $\Sha$ or establishes cyclotomic tower control.
+
+\section{The level-seven integral period receiver at coefficient prime 13}
+\subsection{Manin presentation and literal traces}
+Here $N=389$, $q=7$, $p=13$, with precision $R=\Z/2197\Z$. In the lower level use the bottom rows above; at $qN=2723$ use their Chinese-remainder product with $\mathbb P^1(\F_7)$ (3120 rows). Impose the same $S,U$ and conjugation relations, with the sign changed for the minus space. Use unit pivots to express dependent entries in terms of free entries, retaining both integer relations modulo $13^3$ and reductions modulo $13$. The ambient ranks for plus at the two levels are 33 and 262, for minus 32 and 259. On the high space the $T_2=-2$ primary summand has rank three and its $U_7\equiv1\pmod{13}$ primary summand rank two. The lower eigenspace has rank one. The two literal degeneracies are pullback along $z\mapsto z,7z$. The archived construction evaluates their images on all the chosen Manin endpoints using rational paths.
+
+For the trace $\mathrm{tr}_1$ from $\Gamma_0(2723)$ to $\Gamma_0(389)$, use the identity and the seven representatives
+\[
+ \begin{pmatrix}a&b\\389&d\end{pmatrix},\quad
+ 1\le d\le7,\quad ad\equiv1\pmod{389},\quad b=(ad-1)/389,
+\]
+with $a$ the least positive inverse. These cover the eight lower projective classes modulo 7. Write $d'=7^{-1}\bmod389$, $b'=(7d'-1)/389$. The involution
+\[
+ w_7=\begin{pmatrix}7&b'\\2723&7d'\end{pmatrix},\qquad \det w_7=7
+\]
+interchanges the degeneracies; $\mathrm{tr}_2=\mathrm{tr}_1w_7$. Applying these matrices to both endpoints gives the four trace--degeneracy identities on the whole lower space, with diagonal entries $8I$ and off-diagonal entries $T_7$. On the lower elliptic line $a_7=-5$, the resulting Gram matrix is $\bigl(\begin{smallmatrix}8&-5\\-5&8\end{smallmatrix}\bigr)$. The archived old companion for $U_7$ is $\bigl(\begin{smallmatrix}-5&7\\-1&0\end{smallmatrix}\bigr)$.
+
+\subsection{Finite matrices and their integral meaning}
+The root of $X^2+5X+7$ congruent to 1 modulo 13 is $\alpha=1158$ in $R$; $\alpha-1=1157$ has valuation one. In the archived primary bases the matrices and columns are
+\[
+\begin{array}{c|cc}
+ &+&-\\\hline
+ U_7&\begin{pmatrix}56&1102\\55&1103\end{pmatrix}&
+ \begin{pmatrix}199&279\\2098&960\end{pmatrix}\\[3pt]
+ (\mathrm{tr}_1,\mathrm{tr}_2)^{\mathrm t}&
+ \begin{pmatrix}133&348\\32&761\end{pmatrix}&
+ \begin{pmatrix}400&1762\\1203&1795\end{pmatrix}\\[3pt]
+ \text{old eigenline column}&\binom{2196}{2196}&\binom{1}{1098}\\
+ \text{new kernel column}&\binom{1418}{1}&\binom{1896}{1}
+\end{array}
+\]
+All entries are residues modulo 2197. In the convention of the Fricke-transported packet the row is $\mathrm{Pr}_\alpha=\mathrm{tr}_2-\alpha^{-1}\mathrm{tr}_1$, giving
+\[
+ P^+=(159,829),\qquad P^-=(2064,1710).
+\]
+Both are primitive rows and kill their new columns. Direct multiplication gives $P^+U^+=\alpha P^+$, and $P^+o^+=1209\pmod{2197}$ of valuation one. The primitive quotient map can be a unit even when the old eigen-submodule maps with a nonunit index. In the minus basis, $t=U_7-I$ satisfies $t^2=(\alpha-1)t$ and has a unit cyclic vector. The matrix for the sum of its image and the new line is
+\[
+ \begin{pmatrix}198&279&1896\\2098&959&1\end{pmatrix}.
+\]
+Its minimum entry valuation is zero and the minimum $2\times2$ minor valuation is one. Equivalently the old/new determinant is $949$ of valuation one. The computation also expresses the tested commuting Hecke operators in the cyclic order $R[t]$; it is a finite receiver calibration, not a native weight-variable comparison.
+
+The independent Farey replay uses alternative extended-Euclidean determinant-one top rows and passes all 3120 generator/Hecke rows, all 390 trace rows and all 390 old trace-Gram rows. Its fixed integer lower-symbol normalization gives trace tuple $\bigl(\begin{smallmatrix}200&881\\1700&1996\end{smallmatrix}\bigr)$, related by a unit $1099$ to the producer's normalization. That tuple is not a contradictory trace calculation. Finally the raw $\Gamma_1$ scheme comparison carries the extra degree $q-1=6$ on the trivial tame diamond part. Six is a $13$-unit, not the old-submodule congruence factor. The original and independent producers and their stored arrays were recovered and replayed; see the source locators below. The general period argument and further ordinary calculations are already in \cite{ordinary}. These matrices do not construct a native GU test vector, its integral finite character, or its required global cohomology class.
+
+\section{A 196-state finite Brandt counter-test}
+This example tests a specific finite detection claim. In the quaternion algebra $(-1,-7)$ take the order basis $1,i,(1+j)/2,(i+ij)/2$. The finite model uses the class-number-one hypothesis in the original code; the following finite matrix assertions do not depend on proving a global Brandt correspondence. For coordinates $(a,b,c,d)$ the norm is
+\[
+ n=a^2+ac+2c^2+b^2+bd+2d^2.
+\]
+Enumerate all integral norm-$n$ elements and choose the lexicographically least representative under left multiplication by $i$, $(a,b,c,d)\mapsto(-b,a,-d,c)$. The bound $2\lfloor\sqrt n\rfloor+3$ on the absolute coordinates suffices, by the positive-definite quadratic form. Put $s=115$ ($s^2=-1$ modulo 389), and $A=2a+c,B=2b+d,C=c,D=d$. The matrix acting on the level projective line is
+\[
+ \frac12\begin{pmatrix}A+Bs&-7C-7sD\\ C-sD&A-Bs\end{pmatrix}\pmod{389}.
+\]
+Its determinant is $n$. Quotient $\mathbb P^1(\F_{389})$ by $x\mapsto-x$, with ordered representatives $0,\ldots,194,\infty$. The matrices $B_n$ count the images of each input class by the norm representatives. The program checks invariance under changing the input representative and computes all sixteen matrices with
+\[
+ n\in\{1,2,3,4,5,6,7,9,11,13,17,19,23,29,31,37\}.
+\]
+In exact integers it verifies $B_1=I$, $B_2^2=B_4+2I$, $B_3^2=B_9+3I$, $B_2B_3=B_6$, $B_7^2=I$, commutation with $B_2$, and weighted self-adjointness. The pairing matrix is $D_0/2$ with $D_0=\operatorname{diag}(1,2,\ldots,2,1)$ (the fixed projective points have weight two in the stabilizer convention). Modulo 13, $B_2+2I$ has rank 195. Normalize its kernel vector $G$ by $G(2)=1$, the first nonzero coordinate. Its weighted constant sum is zero and
+\[
+ \tfrac12G^{\mathrm t}D_0G=11\pmod{13}.
+\]
+All tested eigenvalues are checked against the specified elliptic eigensystem.
+
+For the two conductor-one CM tests, use the embedding $\delta=j+2i$, $\delta^2=-11$, and $\omega=(1+\delta)/2$. Its integral matrix at level 389 is $\bigl(\begin{smallmatrix}310&191\\195&80\end{smallmatrix}\bigr)$. Its two fixed projective lines have labels 196 and 264, with canonical quotient representatives 193 and 125. The actual computed $G$ values on both are zero. Thus a nonzero primitive finite eigenfunction, even with unit weighted norm, need not be detected by these two specific evaluations. This is an exact example in the specified finite model, not a proof about every CM orbit or the original global GU Schwartz input. The December recovery regenerated the 16 matrices and all 19 arrays in this example. It is unrelated to the large auxiliary-$5749$ calculation below.
+
+\section{Comparison with the two recovered CM theta tables}
+\label{sec:theta}
+These tables are a separate anticyclotomic calculation, at coefficient primes equal to the curve conductors. They are included to explain exactly what is and is not checked by finite contraction. The December 11 public release supersedes the earlier missing-file report: the public source map at the pinned revision identifies \texttt{original-theta-data.zip}, the two original graphs, residual eigenvectors, labeled CM orbits and coefficient arrays. The published quick replay starts from those matrices and labels. It does not reconstruct the geometry from scratch.
+
+The first curve has minimal coefficient tuple $(1,-1,0,-8,-7)$, conductor 109, discriminant $-109$. The second is the conductor-389 curve above. For both, the imaginary quadratic field is $\Q(\sqrt{-2})$. Write $\omega^2=-2$. The recorded auxiliary levels and labels are:
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Quantity & conductor 109 & conductor 389\\\midrule
+coefficient prime $p$&109&389\\
+auxiliary prime $\ell$&1783&5749\\
+coarse graph vertices&149&479\\
+level states&16336&186810\\
+$T_2,T_3$ eigenvalues&$1,0$&$-2,-2$\\
+flag orbit length&11990&151710\\
+distinct coarse states visited&8310&100470\\
+flags per wild label&110&390\\
+CM element $\alpha$&$2+\omega$&$1+\omega$\\
+wild step&$\alpha^{1540}$&$\alpha^{390}$\\
+reflection offset&16&12\\
+reflection sign&$-1$&$+1$\\\bottomrule
+\end{tabular}
+\end{center}
+The entries refer to the archive's original conventions. The conductor-109 label is $\operatorname{rec}(1+109\omega)$, represented projectively by $\alpha^{1540}$; the other uses the saved $\gamma=\alpha^{390}$. The orbit is a labeled \emph{multiset}; summing over distinct coarse states instead of flags changes the answer. The first orbit has no weight-two state. The saved eigenvector $G$ has $G(0)=1$, and its values are used directly, without an extra division by stabilizer weights or averaging the tame sum. These are normalization choices for the computation, not a calibration of the corresponding global point coordinate.
+
+If $s$ is a flag, let $i(s)\in\{0,\ldots,p-1\}$ be its wild label and $c(s)$ its graph state. The contraction and the moments are
+\begin{equation}\label{eq:binomial}
+ b_i=\sum_{i(s)=i}G(c(s))\pmod p,\qquad
+ \theta(X)=\sum_{i=0}^{p-1}b_i(1+X)^i,\qquad
+ [X^j]\theta=\sum_i\binom{i}{j}b_i\pmod p.
+\end{equation}
+Each output coefficient is stored as its representative in $[0,p-1]$. This convention explains why the integer sum and the integer first moment are meaningful checksums, not invariant under arbitrary unit rescaling.
+
+The two original public arrays (directly read at the pinned revision, and reproduced byte for byte by matching their Git blob hashes) give:
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+&auxiliary 1783&auxiliary 5749\\\midrule
+$[X^0]\theta$&0&0\\
+$[X^1]\theta$&54&0\\
+$[X^2]\theta$&78&60\\
+$[X^3]\theta$&81&300\\
+leading degree&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+For 109 the integer sum is 5886 and the integer first moment is 314519. The reflection is $b_{16-i}=-b_i\bmod109$, which pairs off the augmentation; the coefficient at the fixed index 8 is zero. For 389 the reflection is $b_{12-i}=b_i\bmod389$; given the zero augmentation this forces the first moment to vanish. Translating the wild label multiplies $\theta$ by a group-like factor and reversing the generator substitutes $X\mapsto-X/(1+X)$. After lower vanishing the first nonzero degree is unchanged and its coefficient is multiplied by the appropriate sign or unit. This explains the leading-order tests in the finite-Selmer-certificate paper \cite{finite}.
+
+A short reader's replay of the arrays, using only integer arithmetic, is as follows (the supplied data filenames coincide with the public filenames).
+\begin{verbatim}
+from math import comb
+import json
+for ell, p, expected in [(1783,109,(0,54,78,81)),
+                         (5749,389,(0,0,60,300))]:
+    b = json.load(open(f'aux{ell}_moment.json'))['theta_coefficients']
+    assert len(b)==p and all(0<=x<p for x in b)
+    jet = tuple(sum(comb(i,j)*x for i,x in enumerate(b))%p
+                for j in range(4))
+    assert jet==expected
+\end{verbatim}
+This verifies the moment arithmetic from the released arrays. The earlier archive also contains exact eigenline-rank certificate metadata: a preconditioned sparse operator, twice its dimension in scalar Krylov moments, a formal recurrence of full dimension and a simple zero of the characteristic polynomial. For the two cases the dimensions are respectively 16336 and 186810; the recorded linear coefficients of the characteristic polynomials are 37 modulo 109 and 35 modulo 389. The argument is that a full-degree minimal recurrence for a realization of that dimension forces a cyclic realization, hence equality of the recurrence polynomial and the characteristic polynomial. A simple zero then gives nullity one for the preconditioned operator. These are historical certificate inputs; the current paper does not claim a new full Krylov or geometric reconstruction. The public graph replay checks the stored Hecke relations and labeled-orbit contraction. The auxiliary-$5749$ example is degree two, \emph{not} an example of rank three. Graham's independently released conductor-109 array \cite{graham} has integer first moment 319330 and residue 69, not 314519 and 54. The mere identity $69=80\cdot54\pmod{109}$ does not identify two entire arrays.
+
+To interpret either nonzero moment as a Selmer statement one must apply the precise hypotheses, local reciprocity and integral comparison of \cite{fg,finite}. Nonzero moment arithmetic alone is not a rank or full Tate--Shafarevich group computation. In particular the separate archived conductor-389 small-input replay checks finite reductions, CM field powers and hypotheses but explicitly does not recalculate the large theta graph. We retain that distinction even though the original large tables are now public.
+
+\section{Data, algorithms and archive locators}
+The original November 17 compilation has 37,234,822 bytes; its section numbers and line positions, below, are for the original compilation, not the PDF page numbers. Source excerpts were read directly and the present preparation also consulted the December 11 recovered certificate package and the public correction history. The manuscript does not reproduce the private ledger. The transfer includes the smaller fresh-replayed Mellin and point inputs, the two public moment arrays, and only the selected cyclotomic, ordinary and Brandt source files with their finite-array checksums. The earlier recovery gives the fuller provenance; no private ledger or full graph archive is reproduced here. The following locators let a coordinator preserve the larger sources without duplicating them in a new paper.
+
+\begin{center}\small
+\begin{tabular}{p{.25\linewidth}p{.62\linewidth}}
+\toprule
+Computation & Original source and exact location\\\midrule
+Mellin and point checks & Master \S59; compilation lines 22073--22472 (program and output), 22477--22532 (independent coefficient audit); 180424--180588 (two-point program and output).\\[3pt]
+Cyclotomic plus symbol & Master \S63; 25889--26071 (normalization proof), 27564--27817 (independent audit); frames 1091, 1092, 1095 (data, producer, Manin library). Files named \nolinkurl{e389_cyclotomic_modular_symbol_certificate} and \nolinkurl{e389_twist_modular_symbol_mod389}.\\[3pt]
+Conditional arithmetic & Master \S64, starting at compilation line 180592; separate divisibility transfer 25585--25776, not inferred from the finite data.\\[3pt]
+Level-seven receiver & Frames 504, 496, 501 (Manin construction, old/new node, both signs); lines 542111--542471, 521208--521416, 521933--522088; independent Farey frame 490, 510847--511038; lower input frames 1093--1094, 719988--721034.\\[3pt]
+196-state counter-test & Frame 471, 507535--507693; expected JSON frame 958, 644898--645185; retained scope in frame 417, \S1.\\[3pt]
+CM moments & Record 04 \S\S214,221--228; record 05 \S\S230,234,245,250--256; weight correction in record 07 \S368. Published files \texttt{aux1783\_moment.json}, \texttt{aux5749\_moment.json}, \texttt{original-theta-data.zip}.\\\bottomrule
+\end{tabular}
+\end{center}
+The recovered source packages \nolinkurl{bsd_additional_source_recovery.zip} and \nolinkurl{bsd_finite_moment_recovery.zip} carry the detailed byte offsets and original hashes. The earlier missing-data warnings in the latter apply to that historical recovery only, not the now published arrays. The December 11 replay of the additional recovery passed seven original programs (integer linear algebra using NumPy where specified) and regenerated 36 matrix arrays with archived equality. This paper cites those completed replays; it does not treat the manuscript itself as a second independent execution of all seven programs. The freshly recovered Mellin script, point script and independent coefficient audit use the original embedded source spans, and were executed for this companion. The exact proof boundary is the finite certificates and the separate published or explicitly conditional mathematical interfaces above.
+
+\paragraph{AI disclosure.} The research computations, recovery and this manuscript used AI assistance, including OpenAI ChatGPT for mathematical exposition, source comparison and finite checking. The contact addresses are the sole byline; the paper records no invented author or independent peer review. The cited repository contains working manuscripts, not a priority determination. No theorem about unrestricted BSD is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{ordinary} \emph{Ordinary degeneracy maps, period normalization, and a coupled path at conductor 389}, working manuscript, pinned BSD archive, \texttt{ordinary-period-degeneracy.tex}, especially \S2.
+\bibitem{finite} \emph{Finite first moments detecting a mock plectic invariant}, working manuscript, pinned BSD archive, \texttt{finite-selmer-certificate.tex}.
+\bibitem{fg} M. Fornea and L. Gehrmann, research on mock plectic invariants, \url{https://arxiv.org/abs/2311.03100}, especially the assumptions and Theorem 3.4 of v2.
+\bibitem{sw} W. Stein and C. Wuthrich, \emph{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}, Math. Comp. 82 (2013), 1757--1792, \S3. \url{https://wstein.org/papers/shark/shark.pdf}.
+\bibitem{ces} K. \v{C}esnavi\v{c}ius, \emph{The Manin constant in the semistable case}, Compos. Math. 154 (2018), 1889--1920; arXiv:1703.02951, Theorem 2.11 in the archived reference.
+\bibitem{skinner} C. Skinner, \emph{Multiplicative reduction and the cyclotomic main conjecture for GL(2)}, Pacific J. Math. 283 (2016), 171--200, Propositions 2.3.2--2.3.3 and \S3. \url{https://msp.org/pjm/2016/283-1/pjm-v283-n1-p10-s.pdf}.
+\bibitem{gzk} B. Gross and D. Zagier, \emph{Heegner points and derivatives of L-series}, Invent. Math. 84 (1986), 225--320; V. Kolyvagin, \emph{Finiteness of $E(\Q)$ and Sha$(E,\Q)$ for a subclass of Weil curves}, Izv. Akad. Nauk SSSR Ser. Mat. 52 (1988), 522--540. The low-analytic-rank implication is used only in its established scope.
+\bibitem{graham} P. Graham, independent computation of mock plectic moments, \url{https://hexagonmath.org/2611.01165v1}, and the released certificate array (separate normalization).
+\end{thebibliography}
+\end{document}
