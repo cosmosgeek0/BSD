@@ -85,3 +85,8 @@ Of the six drafts below, the strongest candidate for external review on BSD-rela
 | Rational-point height singularities and quadratic-character series | The height singularity records rational rank. Deleting every rational-square slope preserves the quadratic-character mean. The new sections treat the self-dual Poisson comparison, local squareclasses, finite shells, and the signed symmetric-square spectrum with torsion and lattice-shape factors. | [PDF](height-and-quadratic-characters.pdf) · [LaTeX](height-and-quadratic-characters.tex) |
 | A global heat-sign inequality | An interval certificate proves the two sign changes and heat positivity on curve 234446.a1 whenever the absolute parameter is at least 2 × 10⁻⁵². | [PDF](heat-transform.pdf) · [LaTeX](heat-transform.tex) |
 | A central second derivative from primitive cyclotomic modular symbols | A weighted sum of modular symbols recovers the ordinary complex second derivative from characters of exact prime-power conductor. | [PDF](primitive-cyclotomic-symbols.pdf) · [LaTeX](primitive-cyclotomic-symbols.tex) |
+
+
+## Independent reuse of the finite-moment criterion
+
+Peter Graham credits the [finite-moment criterion](finite-selmer-certificate.tex) and reports independently reproducing the conductor-109 witness. His paper reports nonvanishing for 16 of 18 triples in a cost-selected cohort. Its Section 4 describes the computation, and references 11–13 identify the precise versions of this archive that he used. [Paper](https://hexagonmath.org/2611.01165v1) · [Tagged certificates, data and SageMath replay](https://github.com/6/clank-lab/tree/mock-plectic-invariants-v2/results/mock-plectic-invariants) · [Zenodo archive](https://doi.org/10.5281/zenodo.24573129)
